@@ -1,0 +1,59 @@
+{#
+    Shared project card.
+    card     - one row from presentation::template_row()
+    featured - true for the featured section
+    surface  - 'page' (public catalog, filterable) or 'portal' (Forum Portal block)
+#}
+{% set gp_variant = featured ? 'featured' : 'portal' %}
+<article class="githubportfolio-card githubportfolio-card--{{ gp_variant }}{% if surface == 'page' %} githubportfolio-card--page-portal{% elseif featured %} githubportfolio-card--portal-featured{% endif %} githubportfolio-card--lang-{{ card.LANGUAGE_CLASS }}"{% if surface == 'page' %} data-language="{{ card.LANGUAGE_CLASS }}" data-category="{{ card.CATEGORY_KEY }}" data-repository="{{ card.NAME }}" data-sort-name="{{ card.TITLE }}" data-sort-updated="{{ card.UPDATED_TIMESTAMP }}" data-sort-stars="{{ card.STARS }}"{% endif %}>
+    <div class="githubportfolio-card__top">
+        <div class="githubportfolio-card__eyebrow">
+            <div class="githubportfolio-card__badges">
+                {% if featured %}<span class="githubportfolio-badge githubportfolio-badge--accent">{{ lang('GITHUBPORTFOLIO_FEATURED_BADGE') }}</span>{% endif %}
+                {% if card.VERSION %}<span class="githubportfolio-badge githubportfolio-badge--version" title="{{ lang('GITHUBPORTFOLIO_VERSION_EXPLAIN') }}">{{ lang('GITHUBPORTFOLIO_DOWNLOAD_VERSION') }}: {{ card.VERSION }}</span>{% endif %}
+                {% if card.DOWNLOAD_VERSION and card.DOWNLOAD_VERSION_DIFFERS %}<span class="githubportfolio-badge githubportfolio-badge--version{% if card.VERSION %} githubportfolio-badge--download-version{% endif %}"{% if card.VERSION %} title="{{ lang('GITHUBPORTFOLIO_DOWNLOAD_VERSION_EXPLAIN') }}"{% endif %}>{{ lang(card.VERSION ? 'GITHUBPORTFOLIO_DOWNLOAD_VERSION_OTHER' : 'GITHUBPORTFOLIO_DOWNLOAD_VERSION') }}: {{ card.DOWNLOAD_VERSION }}</span>{% endif %}
+                {% if card.CATEGORY %}<span class="githubportfolio-badge githubportfolio-badge--category">{{ card.CATEGORY }}</span>{% endif %}
+                {% if card.LANGUAGE %}<span class="githubportfolio-badge githubportfolio-badge--language githubportfolio-badge--lang-{{ card.LANGUAGE_CLASS }}">{{ card.LANGUAGE }}</span>{% endif %}
+                {% if card.HAS_DISCUSSION %}<span class="githubportfolio-badge githubportfolio-badge--discussion"><span class="githubportfolio-badge__icon" aria-hidden="true">💬</span>{{ lang('GITHUBPORTFOLIO_DISCUSSION_BADGE') }}</span>{% endif %}
+                {% if card.IS_FORK %}<span class="githubportfolio-badge githubportfolio-badge--muted">{{ lang('GITHUBPORTFOLIO_FORK') }}</span>{% endif %}
+                {% if card.IS_ARCHIVED %}<span class="githubportfolio-badge githubportfolio-badge--muted">{{ lang('GITHUBPORTFOLIO_ARCHIVED') }}</span>{% endif %}
+            </div>
+        </div>
+
+        {% if card.IMAGE_URL %}
+        <div class="githubportfolio-card__image" data-gp-image-wrap>
+            <img src="{{ card.IMAGE_URL }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-gp-image />
+        </div>
+        {% endif %}
+        <div class="githubportfolio-card__headline">
+            <h3 class="githubportfolio-title{% if featured %} githubportfolio-title--featured{% endif %}"><a href="{{ card.URL }}" target="_blank" rel="noopener">{{ card.TITLE }}</a></h3>
+            {% if card.HAS_CUSTOM_TITLE %}<span class="githubportfolio-repository-name">{{ card.NAME }}</span>{% endif %}
+        </div>
+
+        {% if card.DESCRIPTION %}
+        <p class="githubportfolio-description githubportfolio-description--{{ gp_variant }}">{{ card.DESCRIPTION }}</p>
+        {% else %}
+        <p class="githubportfolio-description githubportfolio-description--{{ gp_variant }} githubportfolio-description--placeholder">{{ lang('GITHUBPORTFOLIO_NO_DESCRIPTION') }}</p>
+        {% endif %}
+    </div>
+
+    <div class="githubportfolio-card__footer">
+        <div class="githubportfolio-stats githubportfolio-stats--portal">
+            <span class="githubportfolio-stat githubportfolio-stat--stars"><i class="icon fa-star fa-fw" aria-hidden="true"></i>{{ card.STARS }}</span>
+            <span class="githubportfolio-stat"><i class="icon fa-clock-o fa-fw" aria-hidden="true"></i><span class="githubportfolio-sr">{{ lang('GITHUBPORTFOLIO_UPDATED') }}:</span> {% if card.UPDATED_AT %}{{ card.UPDATED_AT }}{% else %}-{% endif %}</span>
+        </div>
+
+        <div class="githubportfolio-actions">
+            <a class="githubportfolio-button githubportfolio-button--primary" href="{{ card.URL }}" target="_blank" rel="noopener"><i class="icon fa-github fa-fw" aria-hidden="true"></i>{{ lang('GITHUBPORTFOLIO_VIEW_ON_GITHUB') }}</a>
+            {% if card.DOWNLOAD_URL %}
+            <a class="githubportfolio-button githubportfolio-download-link" href="{{ card.DOWNLOAD_URL }}"><i class="icon fa-download fa-fw" aria-hidden="true"></i>{{ lang('GITHUBPORTFOLIO_DOWNLOAD') }}</a>
+            {% endif %}
+            {% if card.DEMO_URL %}
+            <a class="githubportfolio-button githubportfolio-demo-link" href="{{ card.DEMO_URL }}" target="_blank" rel="noopener noreferrer"><i class="icon fa-external-link fa-fw" aria-hidden="true"></i>{{ lang('GITHUBPORTFOLIO_VIEW_DEMO') }}</a>
+            {% endif %}
+            {% if card.DISCUSSION_URL %}
+            <a class="githubportfolio-button" href="{{ card.DISCUSSION_URL }}"><i class="icon fa-comments fa-fw" aria-hidden="true"></i>{{ lang('GITHUBPORTFOLIO_VIEW_DISCUSSION') }}</a>
+            {% endif %}
+        </div>
+    </div>
+</article>

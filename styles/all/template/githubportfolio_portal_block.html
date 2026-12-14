@@ -1,0 +1,45 @@
+<!-- IF S_GITHUBPORTFOLIO_PORTAL_BLOCK and S_GITHUBPORTFOLIO_HAS_PORTAL_REPOS -->
+<section class="forumportal-section forumportal-section--githubportfolio">
+    <div class="forumportal-section-head githubportfolio-section-head">
+        <div>
+            <h3 class="forumportal-section-head__title">{GITHUBPORTFOLIO_PORTAL_TITLE}</h3>
+            <!-- IF GITHUBPORTFOLIO_USERNAME --><p class="githubportfolio-section-head__sub">{L_GITHUBPORTFOLIO_PROFILE_LABEL}: <strong>{GITHUBPORTFOLIO_USERNAME}</strong></p><!-- ENDIF -->
+        </div>
+        <a class="forumportal-topbar__link githubportfolio-section-head__link" href="{U_GITHUBPORTFOLIO_PAGE}">{L_GITHUBPORTFOLIO_VIEW_ALL}</a>
+    </div>
+
+    <!-- IF S_GITHUBPORTFOLIO_HAS_PORTAL_FEATURED -->
+    <div class="githubportfolio-subhead githubportfolio-subhead--portal">
+        <h4 class="githubportfolio-subhead__title">{GITHUBPORTFOLIO_FEATURED_TITLE}</h4>
+    </div>
+
+    <div class="githubportfolio-grid githubportfolio-grid--featured-portal">
+        {% for card in loops.githubportfolio_portal_featured_repos %}
+        {% include '@mundophpbb_githubportfolio/githubportfolio_card.html' with {card: card, featured: true, surface: 'portal'} %}
+        {% endfor %}
+    </div>
+    <!-- ENDIF -->
+
+    <!-- IF S_GITHUBPORTFOLIO_HAS_PORTAL_REGULAR -->
+    <div class="githubportfolio-grid githubportfolio-grid--portal">
+        {% for card in loops.githubportfolio_portal_repos %}
+        {% include '@mundophpbb_githubportfolio/githubportfolio_card.html' with {card: card, featured: false, surface: 'portal'} %}
+        {% endfor %}
+    </div>
+    <!-- ENDIF -->
+
+    <div class="githubportfolio-portal-foot">
+        <div class="githubportfolio-summary githubportfolio-summary--portal">
+            <span class="githubportfolio-summary__item"><strong>{GITHUBPORTFOLIO_PORTAL_REPO_TOTAL}</strong> {L_GITHUBPORTFOLIO_METRIC_PROJECTS}</span>
+            <!-- IF GITHUBPORTFOLIO_PORTAL_DISCUSSION_TOTAL -->
+            <span class="githubportfolio-summary__item"><strong>{GITHUBPORTFOLIO_PORTAL_DISCUSSION_TOTAL}</strong> {L_GITHUBPORTFOLIO_METRIC_DISCUSSIONS}</span>
+            <!-- ENDIF -->
+            <!-- IF S_GITHUBPORTFOLIO_HAS_LAST_SYNC -->
+            <span class="githubportfolio-summary__item githubportfolio-summary__item--sync">{L_GITHUBPORTFOLIO_LAST_SYNC}: <strong>{GITHUBPORTFOLIO_LAST_SYNC}</strong></span>
+            <!-- ENDIF -->
+        </div>
+        <a class="githubportfolio-button githubportfolio-portal-foot__link" href="{U_GITHUBPORTFOLIO_PAGE}">{L_GITHUBPORTFOLIO_VIEW_ALL}</a>
+    </div>
+</section>
+<!-- INCLUDEJS @mundophpbb_githubportfolio/githubportfolio_media.js -->
+<!-- ENDIF -->

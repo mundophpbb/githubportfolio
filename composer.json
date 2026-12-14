@@ -1,14 +1,30 @@
 {
     "name": "mundophpbb/githubportfolio",
     "type": "phpbb-extension",
-    "description": "Display public GitHub repositories inside phpBB with ACP configuration, portal integration, portal-native featured cards, discussion links, filtering, and caching.",
-    "homepage": "https://mundophpbb.com",
-    "version": "0.1.26-dev",
-    "time": "2026-04-17",
+    "description": "Public GitHub projects in phpBB with custom presentation, media, optional Download Center links and versions, visitor filters and sorting, ACP management, portal integration and resilient caching.",
+    "homepage": "https://mundophpbb.com.br",
+    "version": "1.7.3",
+    "time": "2026-12-13",
+    "keywords": [
+        "phpbb",
+        "extension",
+        "github",
+        "portfolio",
+        "projects",
+        "portal",
+        "mundophpbb"
+    ],
     "license": "GPL-2.0-only",
     "authors": [
         {
-            "name": "MundoPHPBB"
+            "name": "MundophpBB",
+            "email": "chicogois@gmail.com",
+            "homepage": "https://mundophpbb.com.br"
+        },
+        {
+            "name": "mundophpbb",
+            "homepage": "https://github.com/mundophpbb",
+            "role": "Adaptation and maintenance"
         }
     ],
     "require": {
@@ -18,6 +34,12 @@
         "display-name": "GitHub Portfolio",
         "soft-require": {
             "phpbb/phpbb": ">=3.3.15,<3.4.0@dev"
+        },
+        "version-check": {
+            "host": "mundophpbb.com.br",
+            "directory": "/updates",
+            "filename": "githubportfolio.json",
+            "ssl": true
         }
     }
 }

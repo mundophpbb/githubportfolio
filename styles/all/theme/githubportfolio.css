@@ -1,0 +1,488 @@
+/*
+ * GitHub Portfolio: public page, Forum Portal block and the ACP card preview.
+ * Follows the prosilver palette of the MundoPHPBB extensions; buttons are flat and
+ * keep the same look on hover, focus and click. Each card takes its accent from
+ * the repository language (GitHub's language colours) through --gp-lang; colour
+ * is used for borders, tints and dots only, never for text.
+ */
+.githubportfolio-page,
+.forumportal-section--githubportfolio {
+	--gp-ink: #333333;
+	--gp-heading: #28313F;
+	--gp-accent: #115098;
+	--gp-link: #105289;
+	--gp-brand: #0076B1;
+	--gp-muted: #536482;
+	--gp-line: #CCCCCC;
+	--gp-line-soft: #DCE3E8;
+	--gp-control-line: #B4BAC0;
+	--gp-panel: #ECF1F3;
+	--gp-tint: #ECF3F7;
+	--gp-tint-alt: #E1EBF2;
+	--gp-tint-strong: #CADCEB;
+	--gp-surface: #FFFFFF;
+	--gp-success: #228822;
+	--gp-success-bg: #E6F2E6;
+	--gp-error: #BC2A4D;
+	--gp-error-bg: #F7ECEF;
+	--gp-radius: 7px;
+	--gp-lang: #8A9BB0;
+	box-sizing: border-box;
+	color: var(--gp-ink);
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+.githubportfolio-page {
+	width: 100%;
+	margin: 0 0 10px;
+	font-size: 1.1em;
+}
+
+.githubportfolio-page *,
+.githubportfolio-page *::before,
+.githubportfolio-page *::after,
+.forumportal-section--githubportfolio *,
+.forumportal-section--githubportfolio *::before,
+.forumportal-section--githubportfolio *::after { box-sizing: border-box; }
+
+/* Resets use :where() so they never outrank a component rule below. */
+:where(.githubportfolio-page) :is(h2, h3, h4),
+:where(.forumportal-section--githubportfolio .githubportfolio-card) :is(h3, h4) {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-family: inherit;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+:where(.githubportfolio-page, .forumportal-section--githubportfolio .githubportfolio-card) a { color: var(--gp-link); }
+:where(.githubportfolio-page) p { margin: 0; }
+.githubportfolio-page [hidden],
+.forumportal-section--githubportfolio [hidden] { display: none !important; }
+.githubportfolio-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------------------------------------------------------------- language accents */
+.githubportfolio-card--lang-php, .githubportfolio-badge--lang-php, .githubportfolio-lang--php { --gp-lang: #4F5D95; }
+.githubportfolio-card--lang-javascript, .githubportfolio-badge--lang-javascript, .githubportfolio-lang--javascript { --gp-lang: #F1E05A; }
+.githubportfolio-card--lang-js, .githubportfolio-badge--lang-js, .githubportfolio-lang--js { --gp-lang: #F1E05A; }
+.githubportfolio-card--lang-typescript, .githubportfolio-badge--lang-typescript, .githubportfolio-lang--typescript { --gp-lang: #3178C6; }
+.githubportfolio-card--lang-ts, .githubportfolio-badge--lang-ts, .githubportfolio-lang--ts { --gp-lang: #3178C6; }
+.githubportfolio-card--lang-html, .githubportfolio-badge--lang-html, .githubportfolio-lang--html { --gp-lang: #E34C26; }
+.githubportfolio-card--lang-html5, .githubportfolio-badge--lang-html5, .githubportfolio-lang--html5 { --gp-lang: #E34C26; }
+.githubportfolio-card--lang-css, .githubportfolio-badge--lang-css, .githubportfolio-lang--css { --gp-lang: #663399; }
+.githubportfolio-card--lang-scss, .githubportfolio-badge--lang-scss, .githubportfolio-lang--scss { --gp-lang: #C6538C; }
+.githubportfolio-card--lang-less, .githubportfolio-badge--lang-less, .githubportfolio-lang--less { --gp-lang: #1D365D; }
+.githubportfolio-card--lang-vue, .githubportfolio-badge--lang-vue, .githubportfolio-lang--vue { --gp-lang: #41B883; }
+.githubportfolio-card--lang-svelte, .githubportfolio-badge--lang-svelte, .githubportfolio-lang--svelte { --gp-lang: #FF3E00; }
+.githubportfolio-card--lang-python, .githubportfolio-badge--lang-python, .githubportfolio-lang--python { --gp-lang: #3572A5; }
+.githubportfolio-card--lang-java, .githubportfolio-badge--lang-java, .githubportfolio-lang--java { --gp-lang: #B07219; }
+.githubportfolio-card--lang-kotlin, .githubportfolio-badge--lang-kotlin, .githubportfolio-lang--kotlin { --gp-lang: #A97BFF; }
+.githubportfolio-card--lang-c, .githubportfolio-badge--lang-c, .githubportfolio-lang--c { --gp-lang: #555555; }
+.githubportfolio-card--lang-cpp, .githubportfolio-badge--lang-cpp, .githubportfolio-lang--cpp { --gp-lang: #F34B7D; }
+.githubportfolio-card--lang-csharp, .githubportfolio-badge--lang-csharp, .githubportfolio-lang--csharp { --gp-lang: #178600; }
+.githubportfolio-card--lang-go, .githubportfolio-badge--lang-go, .githubportfolio-lang--go { --gp-lang: #00ADD8; }
+.githubportfolio-card--lang-rust, .githubportfolio-badge--lang-rust, .githubportfolio-lang--rust { --gp-lang: #DEA584; }
+.githubportfolio-card--lang-ruby, .githubportfolio-badge--lang-ruby, .githubportfolio-lang--ruby { --gp-lang: #701516; }
+.githubportfolio-card--lang-shell, .githubportfolio-badge--lang-shell, .githubportfolio-lang--shell { --gp-lang: #89E051; }
+.githubportfolio-card--lang-powershell, .githubportfolio-badge--lang-powershell, .githubportfolio-lang--powershell { --gp-lang: #012456; }
+.githubportfolio-card--lang-batchfile, .githubportfolio-badge--lang-batchfile, .githubportfolio-lang--batchfile { --gp-lang: #C1F12E; }
+.githubportfolio-card--lang-swift, .githubportfolio-badge--lang-swift, .githubportfolio-lang--swift { --gp-lang: #F05138; }
+.githubportfolio-card--lang-objective-c, .githubportfolio-badge--lang-objective-c, .githubportfolio-lang--objective-c { --gp-lang: #438EFF; }
+.githubportfolio-card--lang-dart, .githubportfolio-badge--lang-dart, .githubportfolio-lang--dart { --gp-lang: #00B4AB; }
+.githubportfolio-card--lang-lua, .githubportfolio-badge--lang-lua, .githubportfolio-lang--lua { --gp-lang: #000080; }
+.githubportfolio-card--lang-perl, .githubportfolio-badge--lang-perl, .githubportfolio-lang--perl { --gp-lang: #0298C3; }
+.githubportfolio-card--lang-r, .githubportfolio-badge--lang-r, .githubportfolio-lang--r { --gp-lang: #198CE7; }
+.githubportfolio-card--lang-jupyter-notebook, .githubportfolio-badge--lang-jupyter-notebook, .githubportfolio-lang--jupyter-notebook { --gp-lang: #DA5B0B; }
+.githubportfolio-card--lang-dockerfile, .githubportfolio-badge--lang-dockerfile, .githubportfolio-lang--dockerfile { --gp-lang: #384D54; }
+.githubportfolio-card--lang-makefile, .githubportfolio-badge--lang-makefile, .githubportfolio-lang--makefile { --gp-lang: #427819; }
+.githubportfolio-card--lang-smarty, .githubportfolio-badge--lang-smarty, .githubportfolio-lang--smarty { --gp-lang: #F0C040; }
+.githubportfolio-card--lang-twig, .githubportfolio-badge--lang-twig, .githubportfolio-lang--twig { --gp-lang: #C1D026; }
+.githubportfolio-card--lang-elixir, .githubportfolio-badge--lang-elixir, .githubportfolio-lang--elixir { --gp-lang: #6E4A7E; }
+.githubportfolio-card--lang-haskell, .githubportfolio-badge--lang-haskell, .githubportfolio-lang--haskell { --gp-lang: #5E5086; }
+.githubportfolio-card--lang-scala, .githubportfolio-badge--lang-scala, .githubportfolio-lang--scala { --gp-lang: #C22D40; }
+.githubportfolio-card--lang-vim-script, .githubportfolio-badge--lang-vim-script, .githubportfolio-lang--vim-script { --gp-lang: #199F4B; }
+.githubportfolio-card--lang-tex, .githubportfolio-badge--lang-tex, .githubportfolio-lang--tex { --gp-lang: #3D6117; }
+.githubportfolio-card--lang-markdown, .githubportfolio-badge--lang-markdown, .githubportfolio-lang--markdown { --gp-lang: #083FA1; }
+.githubportfolio-card--lang-tsql, .githubportfolio-badge--lang-tsql, .githubportfolio-lang--tsql { --gp-lang: #E38C00; }
+.githubportfolio-card--lang-plsql, .githubportfolio-badge--lang-plsql, .githubportfolio-lang--plsql { --gp-lang: #DAD8D8; }
+
+/* ---------------------------------------------------------------- page header */
+.githubportfolio-pagehead {
+	margin: 0 0 12px;
+	padding: 16px 18px;
+	border-radius: var(--gp-radius);
+	background: var(--gp-panel);
+	color: var(--gp-heading);
+}
+
+.githubportfolio-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.githubportfolio-heading__text { flex: 1 1 260px; min-width: 0; }
+.githubportfolio-heading h2 { color: var(--gp-heading); font-size: 2em; font-weight: 700; line-height: 1.2; }
+.githubportfolio-heading__text > p { margin-top: 3px; color: var(--gp-muted); font-size: 1.05em; }
+.githubportfolio-pagehead__meta { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.githubportfolio-pagehead__meta strong { color: var(--gp-heading); }
+
+.githubportfolio-initial {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 60px;
+	height: 60px;
+	border-radius: var(--gp-radius);
+	background: var(--gp-brand);
+	color: #FFFFFF;
+	line-height: 1;
+}
+
+.githubportfolio-initial .icon { font-size: 32px; }
+.githubportfolio-overview__empty { flex: 1 1 220px; max-width: 32ch; color: var(--gp-muted); }
+
+.githubportfolio-stats-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+	gap: 10px;
+	margin: 14px 0 0;
+}
+
+.githubportfolio-stats-grid > div { padding: 9px 13px; border: 1px solid var(--gp-line-soft); border-radius: var(--gp-radius); background: var(--gp-surface); }
+.githubportfolio-stats-grid :is(dt, dd) { float: none; width: auto; margin: 0; }
+.githubportfolio-stats-grid dt { display: block; color: var(--gp-muted); font-size: 0.85em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.githubportfolio-stats-grid dd { margin-top: 3px; color: var(--gp-accent); font-size: 1.45em; font-weight: 700; line-height: 1.25; }
+.githubportfolio-stats-grid dd.githubportfolio-stat-text { font-size: 1.1em; }
+
+/* ---------------------------------------------------------------- buttons */
+.githubportfolio-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.githubportfolio-links li { margin: 0; list-style: none; }
+
+.githubportfolio-button,
+.githubportfolio-button:is(:hover, :focus, :active, :link, :visited) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	width: auto;
+	max-width: 100%;
+	min-height: 32px;
+	margin: 0;
+	padding: 4px 12px;
+	border: 1px solid var(--gp-control-line);
+	border-radius: 4px;
+	background: var(--gp-surface);
+	background-image: none;
+	color: var(--gp-link);
+	font-family: inherit;
+	font-size: 1em;
+	font-weight: 700;
+	line-height: 1.35;
+	text-align: center;
+	text-decoration: none;
+	text-shadow: none;
+	white-space: normal;
+	box-shadow: none;
+	outline: none;
+	transition: none;
+	transform: none;
+	filter: none;
+	cursor: pointer;
+}
+
+.githubportfolio-button--primary,
+.githubportfolio-button--primary:is(:hover, :focus, :active, :link, :visited) {
+	border-color: var(--gp-link);
+	background: var(--gp-link);
+	color: #FFFFFF;
+}
+
+.githubportfolio-button--quiet,
+.githubportfolio-button--quiet:is(:hover, :focus, :active, :link, :visited) { border-color: transparent; background: transparent; }
+.githubportfolio-button .icon { font-size: 1em; }
+.githubportfolio-page :is(a, button, input, select):focus-visible,
+.forumportal-section--githubportfolio :is(a, button):focus-visible { outline: 2px solid #11A3EA; outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- search and filters */
+.githubportfolio-toolbar {
+	margin: 0 0 12px;
+	padding: 12px 16px;
+	border-radius: var(--gp-radius);
+	background: var(--gp-panel);
+}
+
+.githubportfolio-toolbar__fields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; }
+.githubportfolio-field { display: flex; flex: 0 1 200px; flex-direction: column; min-width: 0; }
+.githubportfolio-field--search { flex: 1 1 18em; max-width: 34em; }
+.githubportfolio-field label { display: block; margin-bottom: 5px; color: var(--gp-heading); font-weight: 700; }
+.githubportfolio-toolbar__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.githubportfolio-search-box { position: relative; display: block; }
+.githubportfolio-search-box > .icon { position: absolute; top: 50%; left: 10px; margin-top: -0.5em; color: var(--gp-muted); line-height: 1; pointer-events: none; }
+.githubportfolio-toolbar :is(.inputbox, select) {
+	-webkit-appearance: none;
+	appearance: none;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	height: 36px;
+	min-height: 36px;
+	margin: 0;
+	padding: 6px 10px;
+	border: 1px solid var(--gp-control-line);
+	border-radius: 4px;
+	background-color: var(--gp-surface);
+	color: var(--gp-ink);
+	font: inherit;
+}
+
+.githubportfolio-toolbar select {
+	padding-right: 28px;
+	background-image: linear-gradient(45deg, transparent 50%, var(--gp-muted) 50%), linear-gradient(135deg, var(--gp-muted) 50%, transparent 50%);
+	background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+	background-size: 5px 5px;
+	background-repeat: no-repeat;
+}
+
+.githubportfolio-search-box .inputbox { padding-left: 32px; }
+
+.githubportfolio-filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.githubportfolio-filterbar__label { margin-right: 4px; color: var(--gp-heading); font-weight: 700; }
+
+.githubportfolio-filter-pill,
+.githubportfolio-filter-pill:is(:hover, :focus, :active) {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 3px 10px;
+	border: 1px solid var(--gp-control-line);
+	border-radius: 999px;
+	background: var(--gp-surface);
+	color: var(--gp-heading);
+	font: inherit;
+	font-size: 0.95em;
+	line-height: 1.5;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.githubportfolio-filter-pill[class*="githubportfolio-lang--"]::before {
+	content: "";
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--gp-lang);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.githubportfolio-filter-pill > span { padding: 0 6px; border-radius: 999px; background: var(--gp-tint-alt); color: var(--gp-muted); font-size: 0.9em; font-weight: 700; }
+.githubportfolio-filter-pill.is-active { border-color: var(--gp-link); background: var(--gp-link); color: #FFFFFF; }
+.githubportfolio-filter-pill.is-active > span { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
+
+.githubportfolio-results { margin-top: 10px; color: var(--gp-muted); font-weight: 700; }
+
+/* ---------------------------------------------------------------- sections */
+.githubportfolio-anchor { scroll-margin-top: 12px; }
+.githubportfolio-pagepanel { margin: 0 0 16px; }
+
+.githubportfolio-section-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 6px 12px;
+	margin: 0 0 10px;
+	padding: 0 2px 8px;
+	border-bottom: 1px solid var(--gp-line);
+}
+
+.githubportfolio-section-head > div { flex: 1 1 auto; min-width: 0; }
+.githubportfolio-section-head h3 { display: flex; align-items: center; gap: 6px; color: var(--gp-accent); font-size: 1.45em; font-weight: 700; line-height: 1.25; }
+.githubportfolio-section-head h3 > .icon { color: var(--gp-brand); font-size: 0.8em; }
+.githubportfolio-section-head__sub { margin: 2px 0 0; color: var(--gp-muted); }
+.githubportfolio-count {
+	flex: none;
+	min-width: 28px;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--gp-tint-strong);
+	color: var(--gp-heading);
+	font-weight: 700;
+	text-align: center;
+}
+
+/* ---------------------------------------------------------------- grids */
+.githubportfolio-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+	gap: 12px;
+	margin: 0;
+}
+
+.githubportfolio-grid--featured-page,
+.githubportfolio-grid--featured-portal { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+
+/* ---------------------------------------------------------------- cards */
+.githubportfolio-card {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	padding: 14px 16px 12px;
+	border: 1px solid var(--gp-line-soft);
+	border-left: 5px solid var(--gp-lang);
+	border-radius: var(--gp-radius);
+	background: var(--gp-tint);
+	background: color-mix(in srgb, var(--gp-lang) 7%, var(--gp-surface));
+	color: var(--gp-ink);
+	font-size: 1em;
+}
+
+.githubportfolio-card--featured { border-color: var(--gp-tint-strong); border-left-color: var(--gp-lang); box-shadow: inset 0 3px 0 var(--gp-brand); }
+.githubportfolio-card__top { display: flex; flex: 1 1 auto; flex-direction: column; gap: 8px; min-width: 0; }
+.githubportfolio-card__badges { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.githubportfolio-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 1px 8px;
+	border: 1px solid var(--gp-control-line);
+	border-radius: 999px;
+	background: var(--gp-surface);
+	color: var(--gp-heading);
+	font-size: 0.85em;
+	font-weight: 700;
+	line-height: 1.5;
+	white-space: nowrap;
+	text-decoration: none;
+}
+
+.githubportfolio-badge--accent { border-color: var(--gp-brand); background: var(--gp-brand); color: #FFFFFF; }
+.githubportfolio-badge--language::before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--gp-lang);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.githubportfolio-badge--version { border-color: #BEDDBE; background: var(--gp-success-bg); color: var(--gp-success); font-family: Consolas, Monaco, monospace; font-weight: 400; }
+.githubportfolio-badge--download-version { border-color: var(--gp-line); background: var(--gp-panel); color: var(--gp-muted); }
+.githubportfolio-badge--category { border-color: var(--gp-tint-strong); background: var(--gp-tint-alt); color: var(--gp-accent); }
+.githubportfolio-badge--discussion { border-color: var(--gp-tint-strong); background: var(--gp-surface); color: var(--gp-muted); }
+.githubportfolio-badge--muted { border-color: var(--gp-line); background: var(--gp-panel); color: var(--gp-muted); font-weight: 400; }
+.githubportfolio-badge__icon { font-size: 0.95em; }
+
+.githubportfolio-card__image {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	max-height: 170px;
+	overflow: hidden;
+	border: 1px solid var(--gp-line-soft);
+	border-radius: 5px;
+	background: var(--gp-surface);
+}
+
+.githubportfolio-card__image img { display: block; max-width: 100%; max-height: 170px; width: auto; height: auto; object-fit: contain; }
+.githubportfolio-card__headline { display: grid; gap: 1px; min-width: 0; }
+.githubportfolio-title { color: var(--gp-link); font-size: 1.25em; font-weight: 700; line-height: 1.3; }
+.githubportfolio-title--featured { font-size: 1.35em; }
+.githubportfolio-title a { color: var(--gp-link); text-decoration: none; }
+.githubportfolio-repository-name { color: var(--gp-muted); font-family: Consolas, Monaco, monospace; font-size: 0.9em; }
+.githubportfolio-description { color: var(--gp-ink); line-height: 1.5; }
+.githubportfolio-description--placeholder { color: var(--gp-muted); font-style: italic; }
+
+.githubportfolio-card__footer {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 12px;
+	padding-top: 10px;
+	border-top: 1px solid var(--gp-line-soft);
+	border-top-color: color-mix(in srgb, var(--gp-lang) 25%, var(--gp-line-soft));
+}
+
+.githubportfolio-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; color: var(--gp-muted); font-size: 0.92em; }
+.githubportfolio-stat { display: inline-flex; align-items: center; gap: 3px; }
+.githubportfolio-stat--stars { color: var(--gp-heading); font-weight: 700; }
+.githubportfolio-stat--stars .icon { color: #D89D00; }
+.githubportfolio-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------------------------------------------------------------- empty states and pagination */
+.githubportfolio-empty {
+	margin: 0 0 12px;
+	padding: 28px 16px;
+	border-radius: var(--gp-radius);
+	background: var(--gp-panel);
+	color: var(--gp-muted);
+	text-align: center;
+}
+
+.githubportfolio-empty > .icon { display: block; margin-bottom: 8px; color: var(--gp-tint-strong); font-size: 40px; }
+.githubportfolio-empty-state__title { margin-bottom: 4px; color: var(--gp-heading); font-size: 1.2em; font-weight: 700; }
+.githubportfolio-empty-state__text { font-size: 1.05em; }
+.githubportfolio-empty-state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.githubportfolio-pagination { float: none; display: flex; justify-content: center; margin: 4px 0 12px; text-align: center; }
+
+/* ---------------------------------------------------------------- Forum Portal block */
+.forumportal-section--githubportfolio .githubportfolio-section-head {
+	align-items: center;
+	margin: 0 0 10px;
+	padding: 0;
+	border: 0;
+}
+
+.forumportal-section--githubportfolio .githubportfolio-section-head__link { font-weight: 700; text-decoration: none; }
+.githubportfolio-subhead { margin: 2px 0 8px; }
+.githubportfolio-subhead__title { margin: 0; color: var(--gp-muted); font-size: 0.85em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.forumportal-section--githubportfolio .githubportfolio-grid + .githubportfolio-subhead,
+.forumportal-section--githubportfolio .githubportfolio-grid + .githubportfolio-grid { margin-top: 12px; }
+.forumportal-section--githubportfolio .githubportfolio-card { font-size: 1.05em; }
+.forumportal-section--githubportfolio .githubportfolio-card__image,
+.forumportal-section--githubportfolio .githubportfolio-card__image img { max-height: 130px; }
+
+.githubportfolio-portal-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	margin-top: 12px;
+	padding: 10px 14px;
+	border-radius: var(--gp-radius);
+	background: var(--gp-panel);
+}
+
+.githubportfolio-summary { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--gp-muted); }
+.githubportfolio-summary__item strong { color: var(--gp-accent); }
+
+/* ---------------------------------------------------------------- prosilver mobile breakpoint */
+@media (max-width: 700px) {
+	.githubportfolio-heading h2 { font-size: 1.6em; }
+	.githubportfolio-initial { width: 48px; height: 48px; }
+	.githubportfolio-initial .icon { font-size: 26px; }
+	.githubportfolio-field,
+	.githubportfolio-field--search { flex: 1 1 100%; max-width: 100%; }
+	.githubportfolio-grid,
+	.githubportfolio-grid--featured-page,
+	.githubportfolio-grid--featured-portal { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+	.githubportfolio-toolbar,
+	.githubportfolio-links,
+	.githubportfolio-actions { display: none; }
+	.githubportfolio-card { break-inside: avoid; }
+}

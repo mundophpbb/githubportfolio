@@ -1,0 +1,188 @@
+<!-- INCLUDE overall_header.html -->
+
+<div class="githubportfolio-page">
+    <header class="githubportfolio-pagehead">
+        <div class="githubportfolio-heading">
+            <span class="githubportfolio-initial" aria-hidden="true"><i class="icon fa-github"></i></span>
+            <div class="githubportfolio-heading__text">
+                <h2>{L_GITHUBPORTFOLIO_PAGE_TITLE}</h2>
+                <p>{L_GITHUBPORTFOLIO_PAGE_EXPLAIN}</p>
+                <!-- IF GITHUBPORTFOLIO_USERNAME or S_GITHUBPORTFOLIO_HAS_LAST_SYNC -->
+                <p class="githubportfolio-pagehead__meta">
+                    <!-- IF GITHUBPORTFOLIO_USERNAME --><span>{L_GITHUBPORTFOLIO_PROFILE_LABEL}: <strong>@{GITHUBPORTFOLIO_USERNAME}</strong></span><!-- ENDIF -->
+                    <!-- IF S_GITHUBPORTFOLIO_HAS_LAST_SYNC --><span>{L_GITHUBPORTFOLIO_LAST_SYNC}: <strong>{GITHUBPORTFOLIO_LAST_SYNC}</strong></span><!-- ENDIF -->
+                </p>
+                <!-- ENDIF -->
+            </div>
+            <!-- IF GITHUBPORTFOLIO_USERNAME -->
+            <ul class="githubportfolio-links">
+                <li><a class="githubportfolio-button githubportfolio-button--primary" href="{GITHUBPORTFOLIO_PROFILE_URL}" target="_blank" rel="noopener"><i class="icon fa-github fa-fw" aria-hidden="true"></i>GitHub</a></li>
+                <li><a class="githubportfolio-button" href="#githubportfolio-grid-start"><i class="icon fa-th-large fa-fw" aria-hidden="true"></i>{L_GITHUBPORTFOLIO_EXPLORE_PROJECTS}</a></li>
+            </ul>
+            <!-- ELSE -->
+            <p class="githubportfolio-overview__empty">{L_GITHUBPORTFOLIO_PROFILE_EMPTY}</p>
+            <!-- ENDIF -->
+        </div>
+
+        <dl class="githubportfolio-stats-grid">
+            <div><dt>{L_GITHUBPORTFOLIO_METRIC_PROJECTS}</dt><dd>{GITHUBPORTFOLIO_REPO_TOTAL}</dd></div>
+            <div><dt>{L_GITHUBPORTFOLIO_METRIC_FEATURED}</dt><dd>{GITHUBPORTFOLIO_ALL_FEATURED_TOTAL}</dd></div>
+            <div><dt>{L_GITHUBPORTFOLIO_METRIC_DISCUSSIONS}</dt><dd>{GITHUBPORTFOLIO_DISCUSSION_TOTAL}</dd></div>
+            <div><dt>{L_GITHUBPORTFOLIO_METRIC_LANGUAGES}</dt><dd>{GITHUBPORTFOLIO_LANGUAGE_TOTAL}</dd></div>
+            <!-- IF S_GITHUBPORTFOLIO_HAS_TOP_LANGUAGE -->
+            <div><dt>{L_GITHUBPORTFOLIO_METRIC_MAIN_LANGUAGE}</dt><dd class="githubportfolio-stat-text">{GITHUBPORTFOLIO_TOP_LANGUAGE}</dd></div>
+            <!-- ENDIF -->
+        </dl>
+    </header>
+
+    <!-- IF S_GITHUBPORTFOLIO_HAS_LANGUAGE_FILTERS -->
+    <!-- IF S_GP_SERVER_FILTERS -->
+    <form class="githubportfolio-toolbar" method="get" action="{U_GP_SEARCH}" role="search">
+        <!-- IF GP_SEARCH_SID --><input type="hidden" name="sid" value="{GP_SEARCH_SID}" /><!-- ENDIF -->
+    <!-- ELSE -->
+    <div class="githubportfolio-toolbar" role="search">
+    <!-- ENDIF -->
+        <div class="githubportfolio-toolbar__fields">
+            <div class="githubportfolio-field githubportfolio-field--search">
+                <label for="githubportfolio-search">{L_GITHUBPORTFOLIO_SEARCH}</label>
+                <span class="githubportfolio-search-box">
+                    <i class="icon fa-search fa-fw" aria-hidden="true"></i>
+                    <input type="search" id="githubportfolio-search" name="gp_q" value="{GP_QUERY}" maxlength="120" class="inputbox" />
+                </span>
+            </div>
+            <div class="githubportfolio-field">
+                <label for="githubportfolio-category">{L_GITHUBPORTFOLIO_CATEGORY}</label>
+                <select id="githubportfolio-category" name="gp_category">
+                    <option value="all">{L_GITHUBPORTFOLIO_ALL_CATEGORIES}</option>
+                    <!-- BEGIN category_filters -->
+                    <option value="{category_filters.KEY}"<!-- IF category_filters.SELECTED --> selected<!-- ENDIF -->>{category_filters.LABEL} ({category_filters.COUNT})</option>
+                    <!-- END category_filters -->
+                </select>
+            </div>
+            <div class="githubportfolio-field">
+                <label for="githubportfolio-sort">{L_GITHUBPORTFOLIO_SORT}</label>
+                <select id="githubportfolio-sort" name="gp_sort">
+                    <option value="default">{L_GITHUBPORTFOLIO_SORT_DEFAULT}</option>
+                    <option value="name"<!-- IF GP_SORT eq 'name' --> selected<!-- ENDIF -->>{L_GITHUBPORTFOLIO_SORT_NAME}</option>
+                    <option value="updated"<!-- IF GP_SORT eq 'updated' --> selected<!-- ENDIF -->>{L_GITHUBPORTFOLIO_SORT_UPDATED}</option>
+                    <option value="stars"<!-- IF GP_SORT eq 'stars' --> selected<!-- ENDIF -->>{L_GITHUBPORTFOLIO_SORT_STARS}</option>
+                </select>
+            </div>
+            <!-- IF S_GP_SERVER_FILTERS -->
+            <div class="githubportfolio-field">
+                <label for="githubportfolio-language">{L_GITHUBPORTFOLIO_FILTER_BY_LANGUAGE}</label>
+                <select id="githubportfolio-language" name="gp_language">
+                    <option value="all">{L_GITHUBPORTFOLIO_FILTER_ALL}</option>
+                    <!-- BEGIN language_filters -->
+                    <option value="{language_filters.KEY}"<!-- IF language_filters.SELECTED --> selected<!-- ENDIF -->>{language_filters.LABEL} ({language_filters.COUNT})</option>
+                    <!-- END language_filters -->
+                </select>
+            </div>
+            <div class="githubportfolio-actions githubportfolio-toolbar__actions">
+                <button type="submit" class="githubportfolio-button githubportfolio-button--primary">{L_GITHUBPORTFOLIO_APPLY_FILTERS}</button>
+                <a class="githubportfolio-button githubportfolio-button--quiet" href="{U_GP_CLEAR_FILTERS}"><i class="icon fa-times fa-fw" aria-hidden="true"></i>{L_GITHUBPORTFOLIO_FILTER_RESET}</a>
+            </div>
+            <!-- ENDIF -->
+        </div>
+        <!-- IF S_GP_SERVER_FILTERS -->
+        <!-- IF GP_RESULTS_RANGE --><p class="githubportfolio-results">{GP_RESULTS_RANGE}</p><!-- ENDIF -->
+    </form>
+        <!-- ELSE -->
+        <div class="githubportfolio-filterbar" id="githubportfolio-language-filter" role="toolbar" aria-label="{L_GITHUBPORTFOLIO_FILTER_BY_LANGUAGE}">
+            <span class="githubportfolio-filterbar__label">{L_GITHUBPORTFOLIO_FILTER_BY_LANGUAGE}</span>
+            <button type="button" aria-pressed="true" class="githubportfolio-filter-pill is-active" data-filter-language="all">{L_GITHUBPORTFOLIO_FILTER_ALL} <span>{GITHUBPORTFOLIO_REPO_TOTAL}</span></button>
+            <!-- BEGIN language_filters -->
+            <button type="button" aria-pressed="false" class="githubportfolio-filter-pill githubportfolio-lang--{language_filters.KEY}" data-filter-language="{language_filters.KEY}">{language_filters.LABEL} <span>{language_filters.COUNT}</span></button>
+            <!-- END language_filters -->
+        </div>
+        <p class="githubportfolio-results" id="githubportfolio-results" role="status" aria-live="polite" data-results-label="{L_GITHUBPORTFOLIO_RESULTS}">{GITHUBPORTFOLIO_REPO_TOTAL} {L_GITHUBPORTFOLIO_RESULTS}</p>
+    </div>
+        <!-- ENDIF -->
+    <!-- ENDIF -->
+
+    <div id="githubportfolio-grid-start" class="githubportfolio-anchor"></div>
+    <!-- IF S_HAS_REPOS -->
+
+        <!-- IF S_HAS_FEATURED_REPOS -->
+        <section class="githubportfolio-pagepanel githubportfolio-pagepanel--featured" data-filter-panel>
+            <div class="githubportfolio-section-head">
+                <div>
+                    <h3><i class="icon fa-star fa-fw" aria-hidden="true"></i>{GITHUBPORTFOLIO_FEATURED_TITLE}</h3>
+                    <p class="githubportfolio-section-head__sub">{L_GITHUBPORTFOLIO_FEATURED_EXPLAIN}</p>
+                </div>
+                <span class="githubportfolio-count" data-filter-count>{GITHUBPORTFOLIO_FEATURED_TOTAL}</span>
+            </div>
+
+            <div class="githubportfolio-grid githubportfolio-grid--featured-page githubportfolio-grid--page-portal" data-filter-grid>
+                {% for card in loops.featured_repos %}
+                {% include '@mundophpbb_githubportfolio/githubportfolio_card.html' with {card: card, featured: true, surface: 'page'} %}
+                {% endfor %}
+            </div>
+        </section>
+        <!-- ENDIF -->
+
+        <!-- IF S_HAS_REGULAR_REPOS -->
+        <section class="githubportfolio-pagepanel githubportfolio-pagepanel--catalog" data-filter-panel>
+            <div class="githubportfolio-section-head">
+                <div>
+                    <h3><i class="icon fa-th-large fa-fw" aria-hidden="true"></i>{L_GITHUBPORTFOLIO_SECTION_ALL_PROJECTS}</h3>
+                    <p class="githubportfolio-section-head__sub">{L_GITHUBPORTFOLIO_CATALOG_EXPLAIN}</p>
+                </div>
+                <span class="githubportfolio-count" data-filter-count>{GITHUBPORTFOLIO_REGULAR_TOTAL}</span>
+            </div>
+
+            <div class="githubportfolio-grid githubportfolio-grid--portal githubportfolio-grid--page-portal" data-filter-grid>
+                {% for card in loops.repos %}
+                {% include '@mundophpbb_githubportfolio/githubportfolio_card.html' with {card: card, featured: false, surface: 'page'} %}
+                {% endfor %}
+            </div>
+        </section>
+        <!-- ENDIF -->
+
+        <!-- IF .pagination -->
+        <div class="pagination githubportfolio-pagination">
+            <!-- INCLUDE pagination.html -->
+        </div>
+        <!-- ENDIF -->
+        <!-- IF not S_GP_SERVER_FILTERS -->
+        <div class="githubportfolio-empty githubportfolio-empty-state--filter" id="githubportfolio-filter-empty" hidden>
+            <i class="icon fa-search" aria-hidden="true"></i>
+            <h3 class="githubportfolio-empty-state__title">{L_GITHUBPORTFOLIO_FILTER_EMPTY}</h3>
+            <p class="githubportfolio-empty-state__text">{L_GITHUBPORTFOLIO_FILTER_EMPTY_EXPLAIN}</p>
+            <div class="githubportfolio-empty-state__actions">
+                <button type="button" class="githubportfolio-button" id="githubportfolio-filter-reset"><i class="icon fa-times fa-fw" aria-hidden="true"></i>{L_GITHUBPORTFOLIO_FILTER_RESET}</button>
+            </div>
+        </div>
+        <!-- ENDIF -->
+    <!-- ELSEIF S_GP_FILTER_EMPTY -->
+    <div class="githubportfolio-empty">
+        <i class="icon fa-search" aria-hidden="true"></i>
+        <h3 class="githubportfolio-empty-state__title">{L_GITHUBPORTFOLIO_FILTER_EMPTY}</h3>
+        <p class="githubportfolio-empty-state__text">{L_GITHUBPORTFOLIO_FILTER_EMPTY_EXPLAIN}</p>
+        <div class="githubportfolio-empty-state__actions">
+            <a class="githubportfolio-button" href="{U_GP_CLEAR_FILTERS}"><i class="icon fa-times fa-fw" aria-hidden="true"></i>{L_GITHUBPORTFOLIO_FILTER_RESET}</a>
+        </div>
+    </div>
+    <!-- ELSE -->
+    <div class="githubportfolio-empty">
+        <i class="icon fa-github" aria-hidden="true"></i>
+        <h3 class="githubportfolio-empty-state__title">{L_GITHUBPORTFOLIO_NO_REPOS_TITLE}</h3>
+        <p class="githubportfolio-empty-state__text">{L_GITHUBPORTFOLIO_NO_REPOS}</p>
+        <p class="githubportfolio-empty-state__text">{L_GITHUBPORTFOLIO_NO_REPOS_EXPLAIN}</p>
+        <!-- IF GITHUBPORTFOLIO_PROFILE_URL -->
+        <div class="githubportfolio-empty-state__actions">
+            <a class="githubportfolio-button" href="{GITHUBPORTFOLIO_PROFILE_URL}" target="_blank" rel="noopener"><i class="icon fa-github fa-fw" aria-hidden="true"></i>GitHub</a>
+        </div>
+        <!-- ENDIF -->
+    </div>
+    <!-- ENDIF -->
+</div>
+
+<!-- IF S_HAS_REPOS -->
+<!-- INCLUDEJS @mundophpbb_githubportfolio/githubportfolio_media.js -->
+<!-- ENDIF -->
+<!-- IF S_HAS_REPOS and S_GITHUBPORTFOLIO_HAS_LANGUAGE_FILTERS and not S_GP_SERVER_FILTERS -->
+<!-- INCLUDEJS @mundophpbb_githubportfolio/githubportfolio.js -->
+<!-- ENDIF -->
+
+<!-- INCLUDE overall_footer.html -->
