@@ -1,0 +1,607 @@
+<!-- INCLUDE overall_header.html -->
+
+<!-- INCLUDECSS {GP_PUBLIC_CSS} -->
+<!-- INCLUDECSS @mundophpbb_githubportfolio/githubportfolio_acp.css -->
+
+<div class="gp-admin">
+<header class="gp-admin-header">
+    <div class="gp-admin-title">
+        <span class="gp-admin-icon" aria-hidden="true"><i class="fa fa-github"></i></span>
+        <div>
+            <h1>{L_ACP_GITHUBPORTFOLIO_TITLE}</h1>
+            <p class="gp-admin-intro">{L_ACP_GITHUBPORTFOLIO_SETTINGS_EXPLAIN}</p>
+        </div>
+    </div>
+    <a class="button2" href="{U_GITHUBPORTFOLIO_PAGE}" target="_blank" rel="noopener"><i class="fa fa-external-link" aria-hidden="true"></i> {L_ACP_GITHUBPORTFOLIO_STATUS_OPEN_PAGE}</a>
+</header>
+
+<!-- IF S_GP_HAS_CATALOG -->
+<form id="gp-catalog-search" method="get" action="{U_GP_SEARCH}">
+    <!-- BEGIN gp_search_fields -->
+    <input type="hidden" name="{gp_search_fields.NAME}" value="{gp_search_fields.VALUE}" />
+    <!-- END gp_search_fields -->
+    <input type="hidden" name="gp_publication" value="{GP_PUBLICATION_FILTER}" />
+</form>
+<!-- ENDIF -->
+
+<form id="acp_githubportfolio" method="post" action="{U_ACTION}" data-gp-refresh-warning="{L_ACP_GP_UNSAVED_REFRESH}">
+    <p id="gp-editor-state" class="gp-editor-state" role="status" aria-live="polite" data-clean-label="{L_ACP_GP_STATE_CLEAN}" data-dirty-label="{L_ACP_GP_STATE_DIRTY}">{L_ACP_GP_STATE_CLEAN}</p>
+    <div class="gp-sync<!-- IF S_GP_SYNC_ERROR --> gp-sync--error<!-- ENDIF -->" role="status">
+        <strong>{GP_SYNC_STATUS}</strong>
+        <span>{L_ACP_GP_LAST_ATTEMPT}: {GP_LAST_ATTEMPT}</span>
+        <!-- IF GP_RETRY_AT --><span>{L_ACP_GP_RATE_RETRY_AT}: {GP_RETRY_AT}</span><!-- ENDIF -->
+    </div>
+    <!-- IF S_GP_SYNC_OVERDUE -->
+    <div class="errorbox gp-sync-overdue" role="alert"><p>{GP_SYNC_OVERDUE}</p></div>
+    <!-- ENDIF -->
+
+    <div class="gp-tabs" role="tablist" aria-label="{L_ACP_GP_TABS_LABEL}" data-gp-tabs hidden<!-- IF S_GP_CATALOG_FOCUS --> data-gp-default-tab="catalog"<!-- ENDIF -->>
+        <button type="button" class="gp-tab" role="tab" id="gp-tab-status" aria-controls="gp-panel-status" aria-selected="false" tabindex="-1" data-gp-tab="status"><i class="fa fa-tachometer fa-fw" aria-hidden="true"></i> {L_ACP_GP_TAB_STATUS}</button>
+        <button type="button" class="gp-tab" role="tab" id="gp-tab-catalog" aria-controls="gp-panel-catalog" aria-selected="false" tabindex="-1" data-gp-tab="catalog"><i class="fa fa-th-list fa-fw" aria-hidden="true"></i> {L_ACP_GP_TAB_CATALOG}</button>
+        <button type="button" class="gp-tab" role="tab" id="gp-tab-settings" aria-controls="gp-panel-settings" aria-selected="false" tabindex="-1" data-gp-tab="settings"><i class="fa fa-cog fa-fw" aria-hidden="true"></i> {L_ACP_GP_TAB_SETTINGS}</button>
+        <button type="button" class="gp-tab" role="tab" id="gp-tab-portal" aria-controls="gp-panel-portal" aria-selected="false" tabindex="-1" data-gp-tab="portal"><i class="fa fa-columns fa-fw" aria-hidden="true"></i> {L_ACP_GP_TAB_PORTAL}</button>
+        <button type="button" class="gp-tab" role="tab" id="gp-tab-featured" aria-controls="gp-panel-featured" aria-selected="false" tabindex="-1" data-gp-tab="featured"><i class="fa fa-star fa-fw" aria-hidden="true"></i> {L_ACP_GP_TAB_FEATURED}</button>
+    </div>
+
+    <div class="gp-tab-panel" id="gp-panel-status" role="tabpanel" aria-labelledby="gp-tab-status" data-gp-tab-panel="status">
+	<fieldset>
+		<legend>{L_ACP_GITHUBPORTFOLIO_STATUS}</legend>
+		<div class="gp-acp-status-wrap">
+			<p class="gp-acp-status-lead">{L_ACP_GITHUBPORTFOLIO_STATUS_EXPLAIN}</p>
+
+			<div class="gp-acp-status-grid">
+				<div class="gp-acp-stat">
+					<strong>{ACP_GITHUBPORTFOLIO_VISIBLE_TOTAL}</strong>
+					<span>{L_ACP_GITHUBPORTFOLIO_STATUS_VISIBLE_PROJECTS}</span>
+				</div>
+				<div class="gp-acp-stat">
+					<strong>{ACP_GITHUBPORTFOLIO_FEATURED_TOTAL}</strong>
+					<span>{L_ACP_GITHUBPORTFOLIO_STATUS_FEATURED_PROJECTS}</span>
+				</div>
+				<div class="gp-acp-stat">
+					<strong>{ACP_GITHUBPORTFOLIO_DISCUSSION_TOTAL}</strong>
+					<span>{L_ACP_GITHUBPORTFOLIO_STATUS_DISCUSSIONS}</span>
+				</div>
+				<div class="gp-acp-stat">
+					<strong><!-- IF S_ACP_GITHUBPORTFOLIO_HAS_LAST_SYNC -->{ACP_GITHUBPORTFOLIO_LAST_SYNC}<!-- ELSE -->-<!-- ENDIF --></strong>
+					<span>{L_ACP_GITHUBPORTFOLIO_STATUS_LAST_SYNC}</span>
+				</div>
+			</div>
+
+			<details class="gp-advanced">
+                <summary>{L_ACP_GITHUBPORTFOLIO_STATUS}</summary>
+            <div class="gp-acp-status-panels">
+				<div class="gp-acp-panel">
+					<h3>{L_ACP_GITHUBPORTFOLIO_STATUS}</h3>
+					<ul class="gp-acp-list">
+						<li>
+							<span class="gp-label">{L_ACP_GITHUBPORTFOLIO_ENABLED}</span>
+							<span class="gp-value"><!-- IF S_ACP_GITHUBPORTFOLIO_ENABLED -->{L_YES}<!-- ELSE -->{L_NO}<!-- ENDIF --></span>
+						</li>
+						<li>
+							<span class="gp-label">{L_ACP_GITHUBPORTFOLIO_USERNAME}</span>
+							<span class="gp-value"><!-- IF S_ACP_GITHUBPORTFOLIO_HAS_USERNAME -->{MUNDOPHPBB_GITHUBPORTFOLIO_USERNAME}<!-- ELSE -->-<!-- ENDIF --></span>
+						</li>
+						<li>
+							<span class="gp-label">{L_ACP_GITHUBPORTFOLIO_STATUS_REGULAR_PROJECTS}</span>
+							<span class="gp-value">{ACP_GITHUBPORTFOLIO_REGULAR_TOTAL}</span>
+						</li>
+						<li>
+							<span class="gp-label">{L_ACP_GITHUBPORTFOLIO_STATUS_LANGUAGES}</span>
+							<span class="gp-value">{ACP_GITHUBPORTFOLIO_LANGUAGE_TOTAL}</span>
+						</li>
+						<li>
+							<span class="gp-label">{L_ACP_GITHUBPORTFOLIO_STATUS_LAST_SYNC}</span>
+							<span class="gp-value"><!-- IF S_ACP_GITHUBPORTFOLIO_HAS_LAST_SYNC -->{ACP_GITHUBPORTFOLIO_LAST_SYNC}<small>{ACP_GITHUBPORTFOLIO_LAST_SYNC_COUNT} {L_ACP_GP_REPOSITORY_COUNT}</small><!-- ELSE -->-<!-- ENDIF --></span>
+						</li>
+					</ul>
+				</div>
+
+				<div class="gp-acp-panel">
+					<h3>{L_ACP_GITHUBPORTFOLIO_PORTAL_BLOCK}</h3>
+					<ul class="gp-acp-list">
+						<li>
+							<span class="gp-label">{L_ACP_GITHUBPORTFOLIO_SHOW_PORTAL_BLOCK}</span>
+							<span class="gp-value"><!-- IF S_ACP_GITHUBPORTFOLIO_PORTAL_ENABLED -->{L_YES}<!-- ELSE -->{L_NO}<!-- ENDIF --></span>
+						</li>
+						<li>
+							<span class="gp-label">{L_ACP_GITHUBPORTFOLIO_PORTAL_LIMIT}</span>
+							<span class="gp-value">{MUNDOPHPBB_GITHUBPORTFOLIO_PORTAL_LIMIT}</span>
+						</li>
+						<li>
+							<span class="gp-label">{L_ACP_GITHUBPORTFOLIO_CACHE_TTL}</span>
+							<span class="gp-value">{MUNDOPHPBB_GITHUBPORTFOLIO_CACHE_TTL}</span>
+						</li>
+						<li>
+							<span class="gp-label">{L_ACP_GITHUBPORTFOLIO_STATUS_PUBLIC_PAGE}</span>
+							<span class="gp-value"><a href="{U_GITHUBPORTFOLIO_PAGE}" target="_blank" rel="noopener">{L_ACP_GITHUBPORTFOLIO_STATUS_OPEN_PAGE}</a></span>
+						</li>
+						<li>
+							<span class="gp-label">{L_ACP_GITHUBPORTFOLIO_STATUS_PROFILE}</span>
+							<span class="gp-value"><!-- IF GITHUBPORTFOLIO_PROFILE_URL --><a href="{GITHUBPORTFOLIO_PROFILE_URL}" target="_blank" rel="noopener">GitHub</a><!-- ELSE -->-<!-- ENDIF --></span>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+            </details>
+
+			<div class="gp-acp-links">
+				<a href="{U_GITHUBPORTFOLIO_PAGE}" target="_blank" rel="noopener">{L_ACP_GITHUBPORTFOLIO_STATUS_OPEN_PAGE}</a>
+				<!-- IF GITHUBPORTFOLIO_PROFILE_URL --><a href="{GITHUBPORTFOLIO_PROFILE_URL}" target="_blank" rel="noopener">GitHub</a><!-- ENDIF -->
+			</div>
+		</div>
+	</fieldset>
+
+	<details class="gp-advanced">
+		<summary>{L_ACP_GITHUBPORTFOLIO_STATUS_QUICK_HELP}</summary>
+		<p>{L_ACP_GITHUBPORTFOLIO_STATUS_QUICK_HELP_EXPLAIN}</p>
+		<ul class="gp-acp-help">
+			<li>{L_ACP_GITHUBPORTFOLIO_STATUS_HELP_FEATURED}</li>
+			<li>{L_ACP_GITHUBPORTFOLIO_STATUS_HELP_SELECTED}</li>
+			<li>{L_ACP_GITHUBPORTFOLIO_STATUS_HELP_HIDDEN}</li>
+			<li>{L_ACP_GITHUBPORTFOLIO_STATUS_HELP_DISCUSSIONS}</li>
+		</ul>
+	</details>
+    </div>
+
+    <div class="gp-tab-panel" id="gp-panel-catalog" role="tabpanel" aria-labelledby="gp-tab-catalog" data-gp-tab-panel="catalog">
+    <fieldset class="gp-manager">
+        <legend>{L_ACP_GP_MANAGER}</legend>
+        <p class="gp-manager-intro">{L_ACP_GP_MANAGER_EXPLAIN}</p>
+        <div class="gp-editor-choice">
+            <!-- IF S_GP_HAS_CATALOG -->
+            <label><input type="radio" name="gp_editor_mode" value="visual" checked="checked" /> {L_ACP_GP_EDITOR_VISUAL}</label>
+            <!-- ENDIF -->
+            <label><input type="radio" name="gp_editor_mode" value="advanced"<!-- IF not S_GP_HAS_CATALOG --> checked="checked"<!-- ENDIF --> /> {L_ACP_GP_EDITOR_ADVANCED}</label>
+        </div>
+        <!-- IF S_GP_HAS_CATALOG -->
+        <div class="gp-publication-summary">
+            <strong>{L_ACP_GP_PUBLICATION_TITLE}</strong>
+            <p>{GP_PUBLICATION_TOTALS}</p>
+            <p>{L_ACP_GP_PUBLICATION_EXPLAIN}</p>
+        </div>
+
+        <div class="gp-manager-filters">
+            <div class="gp-manager-toolbar">
+                <div class="gp-toolbar-field gp-toolbar-field--search">
+                    <label for="gp-search">{L_ACP_GP_SEARCH}</label>
+                    <input form="gp-catalog-search" type="search" name="gp_q" id="gp-search" class="text medium" value="{GP_SEARCH_VALUE}" maxlength="{GP_SEARCH_MAX_LENGTH}" />
+                </div>
+                <div class="gp-toolbar-field">
+                    <label for="gp-link-filter">{L_ACP_GP_LINK_FILTER_LABEL}</label>
+                    <select form="gp-catalog-search" id="gp-link-filter" name="gp_links">
+                        <!-- BEGIN gp_link_filters -->
+                        <option value="{gp_link_filters.KEY}"<!-- IF gp_link_filters.SELECTED --> selected<!-- ENDIF -->>{gp_link_filters.LABEL}</option>
+                        <!-- END gp_link_filters -->
+                    </select>
+                </div>
+                <div class="gp-toolbar-actions">
+                    <button form="gp-catalog-search" type="submit" class="button2">{L_SEARCH}</button>
+                    <!-- IF S_GP_SEARCH_ACTIVE -->
+                    <a class="button2" href="{U_GP_CLEAR_SEARCH}">{L_ACP_GP_CLEAR_SEARCH}</a>
+                    <!-- ENDIF -->
+                </div>
+            </div>
+            <!-- IF S_GP_LINK_FILTER_ACTIVE --><p class="gp-filter-note">{L_ACP_GP_LINK_FILTER_EXPLAIN}</p><!-- ENDIF -->
+            <nav class="gp-publication-filters" aria-label="{L_ACP_GP_PUBLICATION_FILTER_LABEL}">
+                <!-- BEGIN gp_publication_filters -->
+                <a class="button2" data-gp-publication="{gp_publication_filters.KEY}" href="{gp_publication_filters.URL}"<!-- IF gp_publication_filters.SELECTED --> aria-current="true"<!-- ENDIF -->>
+                    {gp_publication_filters.LABEL} <span>({gp_publication_filters.TOTAL})</span>
+                </a>
+                <!-- END gp_publication_filters -->
+            </nav>
+        </div>
+        <!-- IF S_GP_HAS_FILTER_RESULTS -->
+        <datalist id="gp-category-options">
+            <!-- BEGIN gp_categories -->
+            <option value="{gp_categories.LABEL}"></option>
+            <!-- END gp_categories -->
+        </datalist>
+        <datalist id="gp-download-options">
+            <!-- BEGIN gp_download_choices -->
+            <option value="{gp_download_choices.ID}" label="{gp_download_choices.LABEL}"></option>
+            <!-- END gp_download_choices -->
+        </datalist>
+        <details class="gp-fields-help">
+            <summary><i class="fa fa-question-circle fa-fw" aria-hidden="true"></i> {L_ACP_GP_HELP_TITLE}</summary>
+            <ul>
+                <li>{L_ACP_GP_PRESENTATION_EXPLAIN}</li>
+                <li id="gp-download-help">{L_ACP_GP_DOWNLOAD_EXPLAIN}</li>
+                <li id="gp-media-help">{L_ACP_GP_MEDIA_EXPLAIN}</li>
+                <li>{L_ACP_GP_LINK_EXPLAIN}</li>
+                <li>{L_ACP_GP_ORDER_EXPLAIN}</li>
+                <li>{L_ACP_GP_DISCUSSION_EXPLAIN}</li>
+            </ul>
+        </details>
+        <!-- IF not S_GP_DC_AVAILABLE --><p class="gp-filter-note">{L_ACP_GP_DOWNLOAD_UNAVAILABLE}</p><!-- ENDIF -->
+        <div class="gp-bulk-panel" id="gp-bulk-panel" hidden>
+            <div class="gp-bulk-controls">
+                <label for="gp-bulk-action">{L_ACP_GP_BULK_ACTION}</label>
+                <select id="gp-bulk-action">
+                    <option value="hide">{L_ACP_GP_BULK_HIDE}</option>
+                    <option value="show">{L_ACP_GP_BULK_SHOW}</option>
+                    <option value="feature">{L_ACP_GP_BULK_FEATURE}</option>
+                    <option value="unfeature">{L_ACP_GP_BULK_UNFEATURE}</option>
+                    <option value="category">{L_ACP_GP_BULK_CATEGORY}</option>
+                    <option value="clear_category">{L_ACP_GP_BULK_CLEAR_CATEGORY}</option>
+                </select>
+                <label for="gp-bulk-category" id="gp-bulk-category-label" hidden>{L_ACP_GP_CATEGORY}</label>
+                <input id="gp-bulk-category" class="text medium" type="text" list="gp-category-options" maxlength="80" hidden />
+                <button id="gp-bulk-review" type="button" class="button2" disabled>{L_ACP_GP_BULK_REVIEW}</button>
+                <p id="gp-bulk-status" role="status" aria-live="polite" data-count="{L_ACP_GP_BULK_COUNT}" data-applied="{L_ACP_GP_BULK_APPLIED}"></p>
+            </div>
+            <p>{L_ACP_GP_BULK_EXPLAIN}</p>
+        </div>
+        <div class="gp-results-bar">
+            <span class="gp-results-count"><strong>{GP_CATALOG_TOTAL}</strong> {L_ACP_GP_CATALOG_TOTAL} · {L_ACP_GP_PAGE} {GP_PAGE} / {GP_PAGES}</span>
+            <!-- IF U_GP_PREV or U_GP_NEXT -->
+            <span class="gp-page-links gp-page-links--top">
+                <!-- IF U_GP_PREV --><a class="button2" href="{U_GP_PREV}">{L_PREVIOUS}</a><!-- ENDIF -->
+                <!-- IF U_GP_NEXT --><a class="button2" href="{U_GP_NEXT}">{L_NEXT}</a><!-- ENDIF -->
+            </span>
+            <!-- ENDIF -->
+        </div>
+        <div class="gp-manager-scroll">
+            <table class="table1 gp-manager-table">
+                <thead><tr>
+                    <th class="gp-bulk-column" data-gp-bulk-cell hidden>
+                        <input type="checkbox" id="gp-bulk-select-page" aria-label="{L_ACP_GP_BULK_SELECT_PAGE}" />
+                    </th>
+                    <th>{L_ACP_GP_REPOSITORY}</th><th>{L_ACP_GP_CATEGORY}</th>
+                    <th class="gp-check-column">{L_ACP_GP_VISIBLE}</th><th class="gp-check-column">{L_ACP_GP_FEATURED}</th>
+                    <th>{L_ACP_GP_ORDER}</th><th>{L_ACP_GP_DISCUSSION}</th>
+                </tr></thead>
+                <!-- BEGIN gp_repos -->
+                <tbody class="gp-repo" data-gp-row data-repo-name="{gp_repos.NAME}" data-repo-description="{gp_repos.ORIGINAL_DESCRIPTION}" data-repo-language="{gp_repos.LANGUAGE}" data-repo-stars="{gp_repos.STARS}" data-repo-updated="{gp_repos.UPDATED_LABEL}" data-repo-filtered="<!-- IF gp_repos.FILTERED -->1<!-- ELSE -->0<!-- ENDIF -->" data-download-id="{gp_repos.DOWNLOAD_ITEM_ID}" data-download-available="<!-- IF gp_repos.DOWNLOAD_AVAILABLE -->1<!-- ELSE -->0<!-- ENDIF -->" data-download-version="{gp_repos.DOWNLOAD_VERSION}">
+                    <tr class="gp-repo-main">
+                        <td class="gp-bulk-column" data-gp-bulk-cell rowspan="2" hidden>
+                            <input type="checkbox" data-gp-bulk-select aria-label="{L_ACP_GP_BULK_SELECT_PROJECT}{L_COLON} {gp_repos.NAME}" />
+                        </td>
+                        <td class="gp-repository-cell">
+                            <div class="gp-repo-name">
+                                <a href="{gp_repos.URL}" target="_blank" rel="noopener noreferrer">{gp_repos.NAME}</a>
+                                <small class="gp-language githubportfolio-lang--{gp_repos.LANGUAGE_CLASS}"><!-- IF gp_repos.LANGUAGE -->{gp_repos.LANGUAGE}<!-- ELSE -->-<!-- ENDIF --></small>
+                            </div>
+                            <ul class="gp-publication-status">
+                                <li<!-- IF gp_repos.PUBLICATION_LISTED --> class="gp-publication-shown"<!-- ENDIF -->>
+                                    <strong>{L_ACP_GP_PUBLICATION_CATALOG}{L_COLON}</strong> {gp_repos.PUBLICATION_CATALOG}
+                                </li>
+                                <li<!-- IF gp_repos.PUBLICATION_IN_PORTAL --> class="gp-publication-shown"<!-- ENDIF -->>
+                                    <strong>{L_ACP_GP_PUBLICATION_PORTAL}{L_COLON}</strong> {gp_repos.PUBLICATION_PORTAL}
+                                </li>
+                            </ul>
+                        </td>
+                        <td class="gp-category-cell"><input type="text" id="gp-category-{gp_repos.ID}" name="gp_category[{gp_repos.ID}]" value="{gp_repos.CATEGORY}" list="gp-category-options" maxlength="80" aria-label="{L_ACP_GP_CATEGORY}: {gp_repos.NAME}" /></td>
+                        <td class="gp-check-column"><input type="checkbox" name="gp_visible[{gp_repos.ID}]" value="1" aria-label="{L_ACP_GP_VISIBLE}: {gp_repos.NAME}"<!-- IF gp_repos.VISIBLE --> checked="checked"<!-- ENDIF --> /></td>
+                        <td class="gp-check-column"><input type="checkbox" name="gp_featured[{gp_repos.ID}]" value="1" aria-label="{L_ACP_GP_FEATURED}: {gp_repos.NAME}"<!-- IF gp_repos.FEATURED --> checked="checked"<!-- ENDIF --> /></td>
+                        <td class="gp-order-cell"><input type="number" name="gp_order[{gp_repos.ID}]" value="{gp_repos.ORDER}" min="0" max="100000" aria-label="{L_ACP_GP_ORDER}: {gp_repos.NAME}" /></td>
+                        <td class="gp-discussion-cell">
+                            <input type="text" name="gp_discussion[{gp_repos.ID}]" value="{gp_repos.DISCUSSION}" maxlength="2048" aria-label="{L_ACP_GP_DISCUSSION}: {gp_repos.NAME}"<!-- IF gp_repos.DISCUSSION_DIAGNOSTIC --> aria-describedby="gp-discussion-status-{gp_repos.ID}"<!-- ENDIF --> />
+                            <!-- IF gp_repos.DISCUSSION_DIAGNOSTIC -->
+                            <small id="gp-discussion-status-{gp_repos.ID}"<!-- IF gp_repos.DISCUSSION_DIAGNOSTIC_WARNING --> class="gp-link-warning"<!-- ENDIF -->>{gp_repos.DISCUSSION_DIAGNOSTIC}</small>
+                            <!-- ENDIF -->
+                        </td>
+                    </tr>
+                    <tr class="gp-repo-extra">
+                        <td colspan="6">
+                            <!-- IF gp_repos.DOWNLOAD_DIAGNOSTIC_WARNING -->
+                            <small class="gp-link-warning">
+                                {gp_repos.DOWNLOAD_DIAGNOSTIC}
+                                <a href="#gp-dc-{gp_repos.ID}">{L_ACP_GP_LINK_EDIT_DOWNLOAD}</a>
+                            </small>
+                            <!-- ENDIF -->
+                            <div class="gp-repo-extra-inner">
+                                <details class="gp-presentation">
+                                    <summary>{L_ACP_GP_PRESENTATION}</summary>
+                                    <div class="gp-presentation-grid">
+                                        <div class="gp-presentation-group">
+                                            <label for="gp-title-{gp_repos.ID}">{L_ACP_GP_CUSTOM_TITLE}</label>
+                                            <input type="text" id="gp-title-{gp_repos.ID}" name="gp_title[{gp_repos.ID}]" value="{gp_repos.CUSTOM_TITLE}" maxlength="160" />
+                                            <label for="gp-description-{gp_repos.ID}">{L_ACP_GP_CUSTOM_DESCRIPTION}</label>
+                                            <textarea id="gp-description-{gp_repos.ID}" name="gp_description[{gp_repos.ID}]" rows="4" maxlength="1200">{gp_repos.CUSTOM_DESCRIPTION}</textarea>
+                                        </div>
+                                        <div class="gp-presentation-group">
+                                            <label for="gp-dc-{gp_repos.ID}">{L_ACP_GP_DOWNLOAD_ITEM}</label>
+                                            <input type="text" id="gp-dc-{gp_repos.ID}" name="gp_dc[{gp_repos.ID}]" value="<!-- IF gp_repos.DOWNLOAD_ITEM_ID -->{gp_repos.DOWNLOAD_ITEM_ID}<!-- ENDIF -->" placeholder="{L_ACP_GP_DOWNLOAD_NONE}" inputmode="numeric" pattern="[0-9]*" maxlength="10" list="gp-download-options" aria-describedby="gp-download-help<!-- IF gp_repos.DOWNLOAD_DIAGNOSTIC --> gp-download-status-{gp_repos.ID}<!-- ENDIF -->" />
+                                            <!-- IF gp_repos.DOWNLOAD_ITEM_NAME --><small>{gp_repos.DOWNLOAD_ITEM_NAME}</small><!-- ENDIF -->
+                                            <!-- IF gp_repos.DOWNLOAD_DIAGNOSTIC --><small id="gp-download-status-{gp_repos.ID}"<!-- IF gp_repos.DOWNLOAD_DIAGNOSTIC_WARNING --> class="gp-link-warning"<!-- ENDIF -->>{gp_repos.DOWNLOAD_DIAGNOSTIC}</small><!-- ENDIF -->
+                                            <label for="gp-image-{gp_repos.ID}">{L_ACP_GP_IMAGE_URL}</label>
+                                            <input type="url" id="gp-image-{gp_repos.ID}" name="gp_image[{gp_repos.ID}]" value="{gp_repos.IMAGE_URL}" maxlength="2048" data-gp-preview-url="gp-preview-{gp_repos.ID}" data-gp-preview-error="gp-preview-error-{gp_repos.ID}" aria-describedby="gp-media-help" />
+                                            <div class="gp-image-preview" id="gp-preview-{gp_repos.ID}" hidden>
+                                                <img alt="{L_ACP_GP_IMAGE_PREVIEW}: {gp_repos.NAME}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                                            </div>
+                                            <p id="gp-preview-error-{gp_repos.ID}" class="gp-filter-note" hidden>{L_ACP_GP_IMAGE_FAILED}</p>
+                                            <label for="gp-demo-{gp_repos.ID}">{L_ACP_GP_DEMO_URL}</label>
+                                            <input type="url" id="gp-demo-{gp_repos.ID}" name="gp_demo[{gp_repos.ID}]" value="{gp_repos.DEMO_URL}" maxlength="2048" aria-describedby="gp-media-help" />
+                                        </div>
+                                    </div>
+                                </details>
+                                <button type="button" class="button2 gp-preview-trigger" data-gp-card-preview><i class="fa fa-eye fa-fw" aria-hidden="true"></i> {L_ACP_GP_CARD_PREVIEW}</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+                <!-- END gp_repos -->
+            </table>
+        </div>
+        <div class="gp-page-links">
+            <!-- IF U_GP_PREV --><a class="button2" href="{U_GP_PREV}">{L_PREVIOUS}</a><!-- ENDIF -->
+            <span class="gp-page-current">{L_ACP_GP_PAGE} {GP_PAGE} / {GP_PAGES}</span>
+            <!-- IF U_GP_NEXT --><a class="button2" href="{U_GP_NEXT}">{L_NEXT}</a><!-- ENDIF -->
+            <span class="gp-page-save">{L_ACP_GP_PAGE_SAVE}</span>
+        </div>
+        <!-- ELSE -->
+        <p class="gp-publication-empty"><!-- IF S_GP_LINK_FILTER_ACTIVE -->{L_ACP_GP_LINK_FILTER_EMPTY}<!-- ELSEIF S_GP_SEARCH_ACTIVE -->{L_ACP_GP_SEARCH_EMPTY}<!-- ELSE -->{L_ACP_GP_PUBLICATION_FILTER_EMPTY}<!-- ENDIF --></p>
+        <!-- ENDIF -->
+        <input type="hidden" name="gp_snapshot" value="{GP_SNAPSHOT}" />
+        <!-- ELSE -->
+        <p>{L_ACP_GP_NO_CATALOG}</p>
+        <!-- ENDIF -->
+        <details class="gp-advanced">
+            <summary>{L_ACP_GP_EDITOR_ADVANCED}</summary>
+            <p>{L_ACP_GP_ADVANCED_EXPLAIN}</p>
+
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_manual_order">{L_ACP_GITHUBPORTFOLIO_MANUAL_ORDER}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_MANUAL_ORDER_EXPLAIN}</span>
+			</dt>
+			<dd><textarea id="mundophpbb_githubportfolio_manual_order" name="mundophpbb_githubportfolio_manual_order" rows="5" cols="45">{MUNDOPHPBB_GITHUBPORTFOLIO_MANUAL_ORDER}</textarea></dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_selected_repos">{L_ACP_GITHUBPORTFOLIO_SELECTED_REPOS}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_SELECTED_REPOS_EXPLAIN}</span>
+			</dt>
+			<dd><textarea id="mundophpbb_githubportfolio_selected_repos" name="mundophpbb_githubportfolio_selected_repos" rows="6" cols="45">{MUNDOPHPBB_GITHUBPORTFOLIO_SELECTED_REPOS}</textarea></dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_hidden_repos">{L_ACP_GITHUBPORTFOLIO_HIDDEN_REPOS}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_HIDDEN_REPOS_EXPLAIN}</span>
+			</dt>
+			<dd><textarea id="mundophpbb_githubportfolio_hidden_repos" name="mundophpbb_githubportfolio_hidden_repos" rows="6" cols="45">{MUNDOPHPBB_GITHUBPORTFOLIO_HIDDEN_REPOS}</textarea></dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_featured_repos">{L_ACP_GITHUBPORTFOLIO_FEATURED_REPOS}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_FEATURED_REPOS_EXPLAIN}</span>
+			</dt>
+			<dd><textarea id="mundophpbb_githubportfolio_featured_repos" name="mundophpbb_githubportfolio_featured_repos" rows="6" cols="45">{MUNDOPHPBB_GITHUBPORTFOLIO_FEATURED_REPOS}</textarea></dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_repo_discussions">{L_ACP_GITHUBPORTFOLIO_REPO_DISCUSSIONS}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_REPO_DISCUSSIONS_EXPLAIN}</span>
+			</dt>
+			<dd><textarea id="mundophpbb_githubportfolio_repo_discussions" name="mundophpbb_githubportfolio_repo_discussions" rows="8" cols="55">{MUNDOPHPBB_GITHUBPORTFOLIO_REPO_DISCUSSIONS}</textarea></dd>
+		</dl>
+        </details>
+    </fieldset>
+    </div>
+
+    <div class="gp-tab-panel" id="gp-panel-settings" role="tabpanel" aria-labelledby="gp-tab-settings" data-gp-tab-panel="settings">
+	<fieldset>
+		<legend>{L_ACP_GITHUBPORTFOLIO_SETTINGS}</legend>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_enabled">{L_ACP_GITHUBPORTFOLIO_ENABLED}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_ENABLED_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<label><input type="radio" class="radio" name="mundophpbb_githubportfolio_enabled" value="1"<!-- IF MUNDOPHPBB_GITHUBPORTFOLIO_ENABLED --> checked="checked"<!-- ENDIF --> /> {L_YES}</label>
+				<label><input type="radio" class="radio" name="mundophpbb_githubportfolio_enabled" value="0"<!-- IF not MUNDOPHPBB_GITHUBPORTFOLIO_ENABLED --> checked="checked"<!-- ENDIF --> /> {L_NO}</label>
+			</dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_username">{L_ACP_GITHUBPORTFOLIO_USERNAME}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_USERNAME_EXPLAIN}</span>
+			</dt>
+			<dd><input type="text" id="mundophpbb_githubportfolio_username" name="mundophpbb_githubportfolio_username" value="{MUNDOPHPBB_GITHUBPORTFOLIO_USERNAME}" class="text medium" /></dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_token">{L_ACP_GITHUBPORTFOLIO_TOKEN}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_TOKEN_EXPLAIN}</span>
+			</dt>
+			<dd><input type="password" id="mundophpbb_githubportfolio_token" name="mundophpbb_githubportfolio_token" value="" class="text medium" autocomplete="new-password" />
+                <p>{L_ACP_GP_TOKEN_KEEP}</p>
+                <!-- IF S_GP_TOKEN_SAVED -->
+                <p><strong>{L_ACP_GP_TOKEN_SAVED}</strong></p>
+                <label><input type="checkbox" name="gp_remove_token" value="1" /> {L_ACP_GP_TOKEN_REMOVE}</label>
+                <!-- ENDIF --></dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_limit">{L_ACP_GITHUBPORTFOLIO_LIMIT}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_LIMIT_EXPLAIN}</span>
+			</dt>
+			<dd><input type="number" id="mundophpbb_githubportfolio_limit" name="mundophpbb_githubportfolio_limit" value="{MUNDOPHPBB_GITHUBPORTFOLIO_LIMIT}" min="1" max="50" /></dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_cache_ttl">{L_ACP_GITHUBPORTFOLIO_CACHE_TTL}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_CACHE_TTL_EXPLAIN}</span>
+			</dt>
+			<dd><input type="number" id="mundophpbb_githubportfolio_cache_ttl" name="mundophpbb_githubportfolio_cache_ttl" value="{MUNDOPHPBB_GITHUBPORTFOLIO_CACHE_TTL}" min="60" step="60" /></dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_hide_forks">{L_ACP_GITHUBPORTFOLIO_HIDE_FORKS}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_HIDE_FORKS_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<label><input type="radio" class="radio" name="mundophpbb_githubportfolio_hide_forks" value="1"<!-- IF MUNDOPHPBB_GITHUBPORTFOLIO_HIDE_FORKS --> checked="checked"<!-- ENDIF --> /> {L_YES}</label>
+				<label><input type="radio" class="radio" name="mundophpbb_githubportfolio_hide_forks" value="0"<!-- IF not MUNDOPHPBB_GITHUBPORTFOLIO_HIDE_FORKS --> checked="checked"<!-- ENDIF --> /> {L_NO}</label>
+			</dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_hide_archived">{L_ACP_GITHUBPORTFOLIO_HIDE_ARCHIVED}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_HIDE_ARCHIVED_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<label><input type="radio" class="radio" name="mundophpbb_githubportfolio_hide_archived" value="1"<!-- IF MUNDOPHPBB_GITHUBPORTFOLIO_HIDE_ARCHIVED --> checked="checked"<!-- ENDIF --> /> {L_YES}</label>
+				<label><input type="radio" class="radio" name="mundophpbb_githubportfolio_hide_archived" value="0"<!-- IF not MUNDOPHPBB_GITHUBPORTFOLIO_HIDE_ARCHIVED --> checked="checked"<!-- ENDIF --> /> {L_NO}</label>
+			</dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_sort_by">{L_ACP_GITHUBPORTFOLIO_SORT_BY}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_SORT_BY_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<select id="mundophpbb_githubportfolio_sort_by" name="mundophpbb_githubportfolio_sort_by">
+					<option value="updated"<!-- IF MUNDOPHPBB_GITHUBPORTFOLIO_SORT_BY eq 'updated' --> selected="selected"<!-- ENDIF -->>{L_ACP_GITHUBPORTFOLIO_SORT_UPDATED}</option>
+					<option value="stars"<!-- IF MUNDOPHPBB_GITHUBPORTFOLIO_SORT_BY eq 'stars' --> selected="selected"<!-- ENDIF -->>{L_ACP_GITHUBPORTFOLIO_SORT_STARS}</option>
+					<option value="name"<!-- IF MUNDOPHPBB_GITHUBPORTFOLIO_SORT_BY eq 'name' --> selected="selected"<!-- ENDIF -->>{L_ACP_GITHUBPORTFOLIO_SORT_NAME}</option>
+				</select>
+			</dd>
+		</dl>
+	</fieldset>
+    </div>
+
+    <div class="gp-tab-panel" id="gp-panel-portal" role="tabpanel" aria-labelledby="gp-tab-portal" data-gp-tab-panel="portal">
+	<fieldset>
+		<legend>{L_ACP_GITHUBPORTFOLIO_PORTAL_BLOCK}</legend>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_show_portal_block">{L_ACP_GITHUBPORTFOLIO_SHOW_PORTAL_BLOCK}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_SHOW_PORTAL_BLOCK_EXPLAIN}</span>
+			</dt>
+			<dd>
+				<label><input type="radio" class="radio" name="mundophpbb_githubportfolio_show_portal_block" value="1"<!-- IF MUNDOPHPBB_GITHUBPORTFOLIO_SHOW_PORTAL_BLOCK --> checked="checked"<!-- ENDIF --> /> {L_YES}</label>
+				<label><input type="radio" class="radio" name="mundophpbb_githubportfolio_show_portal_block" value="0"<!-- IF not MUNDOPHPBB_GITHUBPORTFOLIO_SHOW_PORTAL_BLOCK --> checked="checked"<!-- ENDIF --> /> {L_NO}</label>
+			</dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_portal_title">{L_ACP_GITHUBPORTFOLIO_PORTAL_TITLE}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_PORTAL_TITLE_EXPLAIN}</span>
+			</dt>
+			<dd><input type="text" id="mundophpbb_githubportfolio_portal_title" name="mundophpbb_githubportfolio_portal_title" value="{MUNDOPHPBB_GITHUBPORTFOLIO_PORTAL_TITLE}" class="text medium" /></dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_portal_limit">{L_ACP_GITHUBPORTFOLIO_PORTAL_LIMIT}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_PORTAL_LIMIT_EXPLAIN}</span>
+			</dt>
+			<dd><input type="number" id="mundophpbb_githubportfolio_portal_limit" name="mundophpbb_githubportfolio_portal_limit" value="{MUNDOPHPBB_GITHUBPORTFOLIO_PORTAL_LIMIT}" min="1" max="12" /></dd>
+		</dl>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_portal_featured_limit">{L_ACP_GITHUBPORTFOLIO_PORTAL_FEATURED_LIMIT}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_PORTAL_FEATURED_LIMIT_EXPLAIN}</span>
+			</dt>
+			<dd><input type="number" id="mundophpbb_githubportfolio_portal_featured_limit" name="mundophpbb_githubportfolio_portal_featured_limit" value="{MUNDOPHPBB_GITHUBPORTFOLIO_PORTAL_FEATURED_LIMIT}" min="0" max="12" /></dd>
+		</dl>
+	</fieldset>
+    </div>
+
+    <div class="gp-tab-panel" id="gp-panel-featured" role="tabpanel" aria-labelledby="gp-tab-featured" data-gp-tab-panel="featured">
+	<fieldset>
+		<legend>{L_ACP_GITHUBPORTFOLIO_FEATURED_TITLE}</legend>
+
+		<dl>
+			<dt>
+				<label for="mundophpbb_githubportfolio_featured_title">{L_ACP_GITHUBPORTFOLIO_FEATURED_TITLE}{L_COLON}</label><br>
+				<span>{L_ACP_GITHUBPORTFOLIO_FEATURED_TITLE_EXPLAIN}</span>
+			</dt>
+			<dd><input type="text" id="mundophpbb_githubportfolio_featured_title" name="mundophpbb_githubportfolio_featured_title" value="{MUNDOPHPBB_GITHUBPORTFOLIO_FEATURED_TITLE}" class="text medium" /></dd>
+		</dl>
+	</fieldset>
+    </div>
+
+	<fieldset class="submit-buttons">
+		<input class="button1" type="submit" id="submit" name="submit" value="{L_SUBMIT}" />
+		<input class="button2" type="submit" id="refresh_cache" name="refresh_cache" formnovalidate="formnovalidate" value="{L_ACP_GITHUBPORTFOLIO_REFRESH_CACHE}" />
+        <p>{L_ACP_GP_REFRESH_EXPLAIN}</p>
+        <input type="hidden" name="gp_complete" value="{GP_PAGE_COUNT}" />
+		{S_FORM_TOKEN}
+	</fieldset>
+</form>
+
+<!-- IF S_GP_HAS_FILTER_RESULTS -->
+<dialog id="gp-bulk-dialog" class="gp-card-dialog" aria-labelledby="gp-bulk-title">
+    <h2 id="gp-bulk-title">{L_ACP_GP_BULK_REVIEW}</h2>
+    <p id="gp-bulk-review-action"></p>
+    <ul id="gp-bulk-projects"></ul>
+    <p>{L_ACP_GP_BULK_APPLY_EXPLAIN}</p>
+    <div class="gp-bulk-controls">
+        <button type="button" id="gp-bulk-cancel" class="button2">{L_CANCEL}</button>
+        <button type="button" id="gp-bulk-apply" class="button1">{L_ACP_GP_BULK_APPLY}</button>
+    </div>
+</dialog>
+<!-- INCLUDEJS @mundophpbb_githubportfolio/githubportfolio_acp_bulk.js -->
+<!-- ENDIF -->
+
+<dialog id="gp-card-dialog" class="gp-card-dialog" aria-labelledby="gp-card-dialog-title"
+    data-no-description="{L_GITHUBPORTFOLIO_NO_DESCRIPTION}" data-featured-label="{L_GITHUBPORTFOLIO_FEATURED_BADGE}"
+    data-hidden-label="{L_ACP_GP_CARD_HIDDEN}" data-filtered-label="{L_ACP_GP_FILTERED}"
+    data-new-download-label="{L_ACP_GP_CARD_DOWNLOAD_PENDING}">
+    <div class="gp-card-dialog-head">
+        <h2 id="gp-card-dialog-title">{L_ACP_GP_CARD_PREVIEW}</h2>
+        <button type="button" class="button2" data-gp-card-close>{L_ACP_GP_CARD_CLOSE}</button>
+    </div>
+    <p>{L_ACP_GP_CARD_PREVIEW_EXPLAIN}</p>
+    <p data-gp-card-status class="gp-filter-note" hidden></p>
+    <div class="githubportfolio-page gp-card-preview">
+        <article class="githubportfolio-card githubportfolio-card--page-portal" data-gp-card>
+            <div class="githubportfolio-card__top">
+                <div class="githubportfolio-card__badges">
+                    <span class="githubportfolio-badge githubportfolio-badge--accent" data-gp-card-featured hidden></span>
+                    <span class="githubportfolio-badge githubportfolio-badge--category" data-gp-card-category hidden></span>
+                    <span class="githubportfolio-badge githubportfolio-badge--language" data-gp-card-language hidden></span>
+                    <span class="githubportfolio-badge githubportfolio-badge--version" data-gp-card-version hidden></span>
+                </div>
+                <div class="githubportfolio-card__image" data-gp-card-image-wrap hidden>
+                    <img alt="" decoding="async" referrerpolicy="no-referrer" data-gp-card-image />
+                </div>
+                <div class="githubportfolio-card__headline">
+                    <h3 class="githubportfolio-title" data-gp-card-title></h3>
+                    <span class="githubportfolio-repository-name" data-gp-card-name hidden></span>
+                </div>
+                <p class="githubportfolio-description" data-gp-card-description></p>
+            </div>
+            <div class="githubportfolio-card__footer">
+                <div class="githubportfolio-stats">
+                    <span class="githubportfolio-stat githubportfolio-stat--stars" data-gp-card-stars></span>
+                    <span class="githubportfolio-stat"><i class="icon fa fa-clock-o fa-fw" aria-hidden="true"></i><span class="githubportfolio-sr">{L_GITHUBPORTFOLIO_UPDATED}:</span> <span data-gp-card-updated></span></span>
+                </div>
+                <div class="githubportfolio-actions" aria-label="{L_ACP_GP_CARD_ACTIONS}">
+                    <span class="githubportfolio-button githubportfolio-button--primary"><i class="icon fa fa-github fa-fw" aria-hidden="true"></i>{L_GITHUBPORTFOLIO_VIEW_ON_GITHUB}</span>
+                    <span class="githubportfolio-button" data-gp-card-download hidden><i class="icon fa fa-download fa-fw" aria-hidden="true"></i>{L_GITHUBPORTFOLIO_DOWNLOAD}</span>
+                    <span class="githubportfolio-button" data-gp-card-demo hidden><i class="icon fa fa-external-link fa-fw" aria-hidden="true"></i>{L_GITHUBPORTFOLIO_VIEW_DEMO}</span>
+                    <span class="githubportfolio-button" data-gp-card-discussion hidden><i class="icon fa fa-comments fa-fw" aria-hidden="true"></i>{L_GITHUBPORTFOLIO_VIEW_DISCUSSION}</span>
+                </div>
+            </div>
+        </article>
+    </div>
+</dialog>
+
+<!-- INCLUDEJS @mundophpbb_githubportfolio/githubportfolio_acp_tabs.js -->
+<!-- INCLUDEJS @mundophpbb_githubportfolio/githubportfolio_acp.js -->
+<!-- INCLUDEJS @mundophpbb_githubportfolio/githubportfolio_acp_editor.js -->
+
+</div>
+
+<!-- INCLUDE overall_footer.html -->

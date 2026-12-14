@@ -1,0 +1,120 @@
+services:
+    mundophpbb.githubportfolio.downloadcenter_bridge:
+        class: mundophpbb\githubportfolio\service\downloadcenter_bridge
+        arguments:
+            - '@config'
+            - '@ext.manager'
+            - '@auth'
+            - '@user'
+            - '@dbal.conn'
+            - '@controller.helper'
+            - '%core.table_prefix%'
+
+    mundophpbb.githubportfolio.discussion_diagnostics:
+        class: mundophpbb\githubportfolio\service\discussion_diagnostics
+        arguments:
+            - '@dbal.conn'
+            - '@auth'
+
+    mundophpbb.githubportfolio.project_details:
+        class: mundophpbb\githubportfolio\service\project_details
+        arguments:
+            - '@config'
+            - '@mundophpbb.githubportfolio.preferences'
+
+    mundophpbb.githubportfolio.preferences:
+        class: mundophpbb\githubportfolio\service\preferences
+        arguments:
+            - '@config'
+            - '@config_text'
+
+    mundophpbb.githubportfolio.github_api:
+        class: mundophpbb\githubportfolio\service\github_api
+        arguments:
+            - '@config'
+            - '@cache.driver'
+            - '@mundophpbb.githubportfolio.preferences'
+            - '@mundophpbb.githubportfolio.project_details'
+            - '@mundophpbb.githubportfolio.catalog_store'
+            - '@mundophpbb.githubportfolio.sync_lock'
+            - '@mundophpbb.githubportfolio.github_client'
+            - '@mundophpbb.githubportfolio.catalog_builder'
+
+    mundophpbb.githubportfolio.github_client:
+        class: mundophpbb\githubportfolio\service\github_client
+
+    mundophpbb.githubportfolio.catalog_builder:
+        class: mundophpbb\githubportfolio\service\catalog_builder
+        arguments:
+            - '@config'
+            - '@mundophpbb.githubportfolio.preferences'
+            - '@mundophpbb.githubportfolio.project_details'
+
+    mundophpbb.githubportfolio.catalog_store:
+        class: mundophpbb\githubportfolio\service\catalog_store
+        arguments:
+            - '@dbal.conn'
+            - '%core.table_prefix%githubportfolio_catalog'
+
+    mundophpbb.githubportfolio.sync_lock:
+        class: phpbb\lock\db
+        arguments:
+            - 'mundophpbb_githubportfolio_sync_lock'
+            - '@config'
+            - '@dbal.conn'
+
+    mundophpbb.githubportfolio.cron.task.sync_catalog:
+        class: mundophpbb\githubportfolio\cron\task\sync_catalog
+        arguments:
+            - '@mundophpbb.githubportfolio.github_api'
+        calls:
+            - [set_name, [mundophpbb.githubportfolio.cron.task.sync_catalog]]
+        tags:
+            - { name: cron.task }
+
+    mundophpbb.githubportfolio.controller.main:
+        class: mundophpbb\githubportfolio\controller\main_controller
+        arguments:
+            - '@template'
+            - '@user'
+            - '@controller.helper'
+            - '@mundophpbb.githubportfolio.github_api'
+            - '@config'
+            - '@mundophpbb.githubportfolio.downloadcenter_bridge'
+            - '@request'
+            - '@pagination'
+
+    mundophpbb.githubportfolio.controller.acp:
+        class: mundophpbb\githubportfolio\controller\acp_controller
+        arguments:
+            - '@config'
+            - '@request'
+            - '@template'
+            - '@user'
+            - '@mundophpbb.githubportfolio.github_api'
+            - '@mundophpbb.githubportfolio.preferences'
+            - '@mundophpbb.githubportfolio.project_details'
+            - '@mundophpbb.githubportfolio.downloadcenter_bridge'
+            - '@mundophpbb.githubportfolio.discussion_diagnostics'
+            - '@ext.manager'
+            - '@controller.helper'
+
+    mundophpbb.githubportfolio.appearance_bridge:
+        class: mundophpbb\githubportfolio\service\appearance_bridge
+        calls:
+            - [set_se_settings, ['@?mundophpbb.seappearance.settings']]
+
+    mundophpbb.githubportfolio.listener:
+        class: mundophpbb\githubportfolio\event\main_listener
+        arguments:
+            - '@template'
+            - '@controller.helper'
+            - '@config'
+            - '@user'
+            - '@mundophpbb.githubportfolio.github_api'
+            - '@mundophpbb.githubportfolio.downloadcenter_bridge'
+            - '@symfony_request'
+        calls:
+            - [set_appearance_bridge, ['@mundophpbb.githubportfolio.appearance_bridge']]
+        tags:
+            - { name: event.listener }
