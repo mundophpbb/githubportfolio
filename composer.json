@@ -3,7 +3,7 @@
     "type": "phpbb-extension",
     "description": "Public GitHub projects in phpBB with custom presentation, media, optional Download Center links and versions, visitor filters and sorting, ACP management, portal integration and resilient caching.",
     "homepage": "https://mundophpbb.com.br",
-    "version": "1.7.3",
+    "version": "1.7.4",
     "time": "2026-12-13",
     "keywords": [
         "phpbb",

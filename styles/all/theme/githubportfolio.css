@@ -4,33 +4,65 @@
  * keep the same look on hover, focus and click. Each card takes its accent from
  * the repository language (GitHub's language colours) through --gp-lang; colour
  * is used for borders, tints and dots only, never for text.
+ *
+ * Every colour is a token. On the Ducatibox style (dark, and light through
+ * html.dbx-light) the tokens read that style's own variables (--dbx-*, --maincolor),
+ * so the page follows its light/dark switch without a reload. Where those
+ * variables do not exist the prosilver value after the comma is used.
  */
 .githubportfolio-page,
 .forumportal-section--githubportfolio {
-	--gp-ink: #333333;
-	--gp-heading: #28313F;
-	--gp-accent: #115098;
-	--gp-link: #105289;
-	--gp-brand: #0076B1;
-	--gp-muted: #536482;
-	--gp-line: #CCCCCC;
-	--gp-line-soft: #DCE3E8;
-	--gp-control-line: #B4BAC0;
-	--gp-panel: #ECF1F3;
-	--gp-tint: #ECF3F7;
-	--gp-tint-alt: #E1EBF2;
-	--gp-tint-strong: #CADCEB;
-	--gp-surface: #FFFFFF;
+	--gp-ink: var(--dbx-text, #333333);
+	--gp-heading: var(--dbx-heading, #28313F);
+	--gp-accent: var(--dbx-heading, #115098);
+	--gp-link: var(--maincolor, #105289);
+	--gp-brand: var(--maincolor, #0076B1);
+	/* Filled elements (main button, active filter, version) and the text on them. */
+	--gp-solid: var(--maincolor, #105289);
+	--gp-on-solid: #FFFFFF;
+	--gp-muted: var(--dbx-muted, #536482);
+	--gp-line: var(--dbx-border, #CCCCCC);
+	--gp-line-soft: var(--dbx-border, #DCE3E8);
+	--gp-control-line: var(--dbx-border-strong, #B4BAC0);
+	--gp-panel: var(--dbx-row-2, #ECF1F3);
+	--gp-tint: var(--dbx-row-1, #ECF3F7);
+	--gp-tint-alt: var(--dbx-row-2, #E1EBF2);
+	--gp-tint-strong: var(--dbx-row-hover, #CADCEB);
+	--gp-surface: var(--dbx-surface, #FFFFFF);
+	--gp-input-bg: var(--dbx-input-bg, #FFFFFF);
+	--gp-input-line: var(--dbx-input-border, #B4BAC0);
+	--gp-input-ink: var(--dbx-input-text, #333333);
 	--gp-success: #228822;
 	--gp-success-bg: #E6F2E6;
+	--gp-success-line: #BEDDBE;
 	--gp-error: #BC2A4D;
 	--gp-error-bg: #F7ECEF;
+	--gp-ring: rgba(0, 0, 0, 0.12);
 	--gp-radius: 7px;
 	--gp-lang: #8A9BB0;
 	box-sizing: border-box;
 	color: var(--gp-ink);
 	line-height: 1.45;
 	overflow-wrap: anywhere;
+}
+
+/*
+ * Colours that must stay readable on a light and on a dark surface are mixed with
+ * the text colour of the style: lighter on a dark style, darker on a light one.
+ * Without the Ducatibox variables both sides of each mix are the same colour, so
+ * prosilver keeps the values above.
+ */
+@supports (color: color-mix(in srgb, red, blue)) {
+	.githubportfolio-page,
+	.forumportal-section--githubportfolio {
+		--gp-link: color-mix(in srgb, var(--maincolor, #105289) 62%, var(--dbx-text, var(--maincolor, #105289)));
+		--gp-success: color-mix(in srgb, #228822 66%, var(--dbx-text, #228822));
+		--gp-success-bg: color-mix(in srgb, #228822 11.5%, var(--gp-surface));
+		--gp-success-line: color-mix(in srgb, #228822 32%, var(--gp-surface));
+		--gp-error: color-mix(in srgb, #BC2A4D 66%, var(--dbx-text, #BC2A4D));
+		--gp-error-bg: color-mix(in srgb, #BC2A4D 9%, var(--gp-surface));
+		--gp-ring: color-mix(in srgb, var(--gp-ink) 22%, transparent);
+	}
 }
 
 .githubportfolio-page {
@@ -143,7 +175,7 @@
 	height: 60px;
 	border-radius: var(--gp-radius);
 	background: var(--gp-brand);
-	color: #FFFFFF;
+	color: var(--gp-on-solid);
 	line-height: 1;
 }
 
@@ -201,9 +233,9 @@
 
 .githubportfolio-button--primary,
 .githubportfolio-button--primary:is(:hover, :focus, :active, :link, :visited) {
-	border-color: var(--gp-link);
-	background: var(--gp-link);
-	color: #FFFFFF;
+	border-color: var(--gp-solid);
+	background: var(--gp-solid);
+	color: var(--gp-on-solid);
 }
 
 .githubportfolio-button--quiet,
@@ -238,10 +270,10 @@
 	min-height: 36px;
 	margin: 0;
 	padding: 6px 10px;
-	border: 1px solid var(--gp-control-line);
+	border: 1px solid var(--gp-input-line);
 	border-radius: 4px;
-	background-color: var(--gp-surface);
-	color: var(--gp-ink);
+	background-color: var(--gp-input-bg);
+	color: var(--gp-input-ink);
 	font: inherit;
 }
 
@@ -282,12 +314,12 @@
 	height: 10px;
 	border-radius: 50%;
 	background: var(--gp-lang);
-	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+	box-shadow: 0 0 0 1px var(--gp-ring);
 }
 
 .githubportfolio-filter-pill > span { padding: 0 6px; border-radius: 999px; background: var(--gp-tint-alt); color: var(--gp-muted); font-size: 0.9em; font-weight: 700; }
-.githubportfolio-filter-pill.is-active { border-color: var(--gp-link); background: var(--gp-link); color: #FFFFFF; }
-.githubportfolio-filter-pill.is-active > span { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
+.githubportfolio-filter-pill.is-active { border-color: var(--gp-solid); background: var(--gp-solid); color: var(--gp-on-solid); }
+.githubportfolio-filter-pill.is-active > span { background: rgba(255, 255, 255, 0.22); color: var(--gp-on-solid); }
 
 .githubportfolio-results { margin-top: 10px; color: var(--gp-muted); font-weight: 700; }
 
@@ -367,17 +399,17 @@
 	text-decoration: none;
 }
 
-.githubportfolio-badge--accent { border-color: var(--gp-brand); background: var(--gp-brand); color: #FFFFFF; }
+.githubportfolio-badge--accent { border-color: var(--gp-brand); background: var(--gp-brand); color: var(--gp-on-solid); }
 .githubportfolio-badge--language::before {
 	content: "";
 	width: 9px;
 	height: 9px;
 	border-radius: 50%;
 	background: var(--gp-lang);
-	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+	box-shadow: 0 0 0 1px var(--gp-ring);
 }
 
-.githubportfolio-badge--version { border-color: #BEDDBE; background: var(--gp-success-bg); color: var(--gp-success); font-family: Consolas, Monaco, monospace; font-weight: 400; }
+.githubportfolio-badge--version { border-color: var(--gp-success-line); background: var(--gp-success-bg); color: var(--gp-success); font-family: Consolas, Monaco, monospace; font-weight: 400; }
 .githubportfolio-badge--download-version { border-color: var(--gp-line); background: var(--gp-panel); color: var(--gp-muted); }
 .githubportfolio-badge--category { border-color: var(--gp-tint-strong); background: var(--gp-tint-alt); color: var(--gp-accent); }
 .githubportfolio-badge--discussion { border-color: var(--gp-tint-strong); background: var(--gp-surface); color: var(--gp-muted); }
@@ -397,6 +429,28 @@
 
 .githubportfolio-card__image img { display: block; max-width: 100%; max-height: 170px; width: auto; height: auto; object-fit: contain; }
 .githubportfolio-card__headline { display: grid; gap: 1px; min-width: 0; }
+.githubportfolio-card__titleline { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 10px; min-width: 0; }
+.githubportfolio-card__titleline .githubportfolio-title { flex: 1 1 8em; min-width: 0; }
+
+/* The version of the project's composer.json: the one filled label of the card, beside its title. */
+.githubportfolio-version {
+	flex: none;
+	max-width: 100%;
+	gap: 6px;
+	padding: 3px 11px;
+	border-color: var(--gp-solid);
+	background: var(--gp-solid);
+	color: var(--gp-on-solid);
+	font-size: 0.95em;
+	font-weight: 700;
+	line-height: 1.5;
+	letter-spacing: 0.02em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.githubportfolio-version::before { content: "\f02b"; font-family: FontAwesome; font-size: 1em; font-weight: 400; line-height: 1; }
+.githubportfolio-title--featured + .githubportfolio-version { font-size: 1em; }
 .githubportfolio-title { color: var(--gp-link); font-size: 1.25em; font-weight: 700; line-height: 1.3; }
 .githubportfolio-title--featured { font-size: 1.35em; }
 .githubportfolio-title a { color: var(--gp-link); text-decoration: none; }

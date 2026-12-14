@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.7.4 - 2026-12-14
+
+- Follow the Ducatibox style in its dark and light themes on the public page and on the
+  Forum Portal block. The colour tokens read the style's own variables (--dbx-*,
+  --maincolor), so the switch between the themes applies without a page reload. Other
+  styles keep the prosilver colours.
+- Links, success and error colours are mixed with the text colour of the style, so they
+  stay readable on a dark and on a light surface.
+- Highlight the version written in composer.json: it is now a filled label with a tag icon
+  beside the card title instead of a small label among the others. A different Download
+  Center version stays among the small labels.
+- No change to saved data or settings.
+
 ## 1.7.3 - 2026-12-14
 
 - Reorganize the ACP Catalog tab. Each project now takes two compact lines: repository,

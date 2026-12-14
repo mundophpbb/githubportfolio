@@ -1,4 +1,4 @@
-GitHub Portfolio 1.7.3
+GitHub Portfolio 1.7.4
 
 Release
 The persistent catalog is installed by migration v_1_0_0_rc2. Migration v_1_7_0
@@ -200,6 +200,12 @@ left border, a light background tint and the language dot, never text, so
 contrast stays readable. Add a language in styles/all/theme/githubportfolio.css
 with one line: .githubportfolio-card--lang-KEY, .githubportfolio-badge--lang-KEY,
 .githubportfolio-lang--KEY { --gp-lang: #RRGGBB; } where KEY is the filter key.
+The version written in a project's composer.json is the filled label beside the
+card title. A different Download Center version stays among the small labels.
+On the Ducatibox style the page and the Forum Portal block follow its dark and
+light themes, including the switch between them without a page reload: the
+colours come from that style's own variables (--dbx-*, --maincolor). Other
+styles keep the prosilver colours.
 Search matches displayed titles, original repository names and descriptions.
 Search ignores case and accents: "relatorio" finds "Relatório". The ACP
 repository search follows the same rule.

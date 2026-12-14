@@ -10,7 +10,6 @@
         <div class="githubportfolio-card__eyebrow">
             <div class="githubportfolio-card__badges">
                 {% if featured %}<span class="githubportfolio-badge githubportfolio-badge--accent">{{ lang('GITHUBPORTFOLIO_FEATURED_BADGE') }}</span>{% endif %}
-                {% if card.VERSION %}<span class="githubportfolio-badge githubportfolio-badge--version" title="{{ lang('GITHUBPORTFOLIO_VERSION_EXPLAIN') }}">{{ lang('GITHUBPORTFOLIO_DOWNLOAD_VERSION') }}: {{ card.VERSION }}</span>{% endif %}
                 {% if card.DOWNLOAD_VERSION and card.DOWNLOAD_VERSION_DIFFERS %}<span class="githubportfolio-badge githubportfolio-badge--version{% if card.VERSION %} githubportfolio-badge--download-version{% endif %}"{% if card.VERSION %} title="{{ lang('GITHUBPORTFOLIO_DOWNLOAD_VERSION_EXPLAIN') }}"{% endif %}>{{ lang(card.VERSION ? 'GITHUBPORTFOLIO_DOWNLOAD_VERSION_OTHER' : 'GITHUBPORTFOLIO_DOWNLOAD_VERSION') }}: {{ card.DOWNLOAD_VERSION }}</span>{% endif %}
                 {% if card.CATEGORY %}<span class="githubportfolio-badge githubportfolio-badge--category">{{ card.CATEGORY }}</span>{% endif %}
                 {% if card.LANGUAGE %}<span class="githubportfolio-badge githubportfolio-badge--language githubportfolio-badge--lang-{{ card.LANGUAGE_CLASS }}">{{ card.LANGUAGE }}</span>{% endif %}
@@ -26,7 +25,10 @@
         </div>
         {% endif %}
         <div class="githubportfolio-card__headline">
-            <h3 class="githubportfolio-title{% if featured %} githubportfolio-title--featured{% endif %}"><a href="{{ card.URL }}" target="_blank" rel="noopener">{{ card.TITLE }}</a></h3>
+            <div class="githubportfolio-card__titleline">
+                <h3 class="githubportfolio-title{% if featured %} githubportfolio-title--featured{% endif %}"><a href="{{ card.URL }}" target="_blank" rel="noopener">{{ card.TITLE }}</a></h3>
+                {% if card.VERSION %}<span class="githubportfolio-version githubportfolio-badge githubportfolio-badge--version" title="{{ lang('GITHUBPORTFOLIO_VERSION_EXPLAIN') }}">{{ lang('GITHUBPORTFOLIO_DOWNLOAD_VERSION') }}: {{ card.VERSION }}</span>{% endif %}
+            </div>
             {% if card.HAS_CUSTOM_TITLE %}<span class="githubportfolio-repository-name">{{ card.NAME }}</span>{% endif %}
         </div>
 
